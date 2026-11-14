@@ -1,0 +1,233 @@
+{
+  "lazypredict": {
+    "classification": {
+      "n_models": 24,
+      "best_model": "RandomForestClassifier",
+      "cv_pr_auc": 0.5858,
+      "test_pr_auc": 0.3109,
+      "test_roc_auc": 0.7469,
+      "test_f1": 0.8062,
+      "leaderboard_top5": [
+        {
+          "Model": "RandomForestClassifier",
+          "ROC AUC": 0.7469,
+          "F1 Score": 0.8062,
+          "PR-AUC": 0.3109,
+          "CV PR-AUC": 0.5858
+        },
+        {
+          "Model": "LinearSVC",
+          "ROC AUC": 0.7102,
+          "F1 Score": 0.8122,
+          "PR-AUC": 0.306,
+          "CV PR-AUC": 0.3674
+        },
+        {
+          "Model": "ExtraTreesClassifier",
+          "ROC AUC": 0.726,
+          "F1 Score": 0.8134,
+          "PR-AUC": 0.3024,
+          "CV PR-AUC": 0.5713
+        },
+        {
+          "Model": "QuadraticDiscriminantAnalysis",
+          "ROC AUC": 0.6754,
+          "F1 Score": 0.7481,
+          "PR-AUC": 0.2971,
+          "CV PR-AUC": 0.4026
+        },
+        {
+          "Model": "CalibratedClassifierCV",
+          "ROC AUC": 0.7008,
+          "F1 Score": 0.8167,
+          "PR-AUC": 0.2893,
+          "CV PR-AUC": 0.4553
+        }
+      ]
+    },
+    "regression": {
+      "n_models": 40,
+      "best_model": "HistGradientBoostingRegressor",
+      "cv_mae": 8.5098,
+      "test_mae": 8.6455,
+      "test_rmse": 11.3791,
+      "test_r2": 0.214,
+      "test_pr_auc": 0.3158,
+      "leaderboard_top5": [
+        {
+          "Model": "HistGradientBoostingRegressor",
+          "MAE": 8.6455,
+          "CV MAE": 8.5098,
+          "RMSE": 11.3791,
+          "R-Squared": 0.214,
+          "PR-AUC": 0.3158
+        },
+        {
+          "Model": "GradientBoostingRegressor",
+          "MAE": 8.6829,
+          "CV MAE": 9.0952,
+          "RMSE": 11.552,
+          "R-Squared": 0.1899,
+          "PR-AUC": 0.3073
+        },
+        {
+          "Model": "LinearSVR",
+          "MAE": 9.0588,
+          "CV MAE": 10.8008,
+          "RMSE": 11.883,
+          "R-Squared": 0.1428,
+          "PR-AUC": 0.2695
+        },
+        {
+          "Model": "ExtraTreesRegressor",
+          "MAE": 9.2291,
+          "CV MAE": 7.6881,
+          "RMSE": 11.7213,
+          "R-Squared": 0.166,
+          "PR-AUC": 0.3523
+        },
+        {
+          "Model": "Lars",
+          "MAE": 9.3705,
+          "CV MAE": 9.6721,
+          "RMSE": 11.9624,
+          "R-Squared": 0.1313,
+          "PR-AUC": 0.2762
+        }
+      ]
+    }
+  },
+  "h2o": {
+    "classification": {
+      "n_models": 158,
+      "best_model": "StackedEnsemble_AllModels_6_AutoML_1_20261114_162952",
+      "best_algo": "StackedEnsemble",
+      "cv_pr_auc": 0.6142,
+      "cv_roc_auc": 0.8204,
+      "test_pr_auc": 0.3152,
+      "test_roc_auc": 0.7072,
+      "algo_counts": {
+        "GBM": 122,
+        "DeepLearning": 20,
+        "StackedEnsemble": 13,
+        "DRF": 2,
+        "GLM": 1
+      },
+      "leaderboard_top5": [
+        {
+          "model_id": "StackedEnsemble_AllModels_6_AutoML_1_20261114_162952",
+          "algo": "StackedEnsemble",
+          "aucpr": 0.6142,
+          "auc": 0.8204,
+          "logloss": 0.4257,
+          "test_pr_auc": 0.3152,
+          "training_time_ms": 9970
+        },
+        {
+          "model_id": "StackedEnsemble_AllModels_4_AutoML_1_20261114_162952",
+          "algo": "StackedEnsemble",
+          "aucpr": 0.6133,
+          "auc": 0.82,
+          "logloss": 0.426,
+          "test_pr_auc": 0.3154,
+          "training_time_ms": 1123
+        },
+        {
+          "model_id": "StackedEnsemble_Best1000_1_AutoML_1_20261114_162952",
+          "algo": "StackedEnsemble",
+          "aucpr": 0.6133,
+          "auc": 0.82,
+          "logloss": 0.4259,
+          "test_pr_auc": 0.3154,
+          "training_time_ms": 1179
+        },
+        {
+          "model_id": "StackedEnsemble_AllModels_3_AutoML_1_20261114_162952",
+          "algo": "StackedEnsemble",
+          "aucpr": 0.6089,
+          "auc": 0.8192,
+          "logloss": 0.4271,
+          "test_pr_auc": 0.3088,
+          "training_time_ms": 938
+        },
+        {
+          "model_id": "StackedEnsemble_AllModels_5_AutoML_1_20261114_162952",
+          "algo": "StackedEnsemble",
+          "aucpr": 0.6056,
+          "auc": 0.8185,
+          "logloss": 0.4292,
+          "test_pr_auc": 0.3088,
+          "training_time_ms": 5926
+        }
+      ]
+    },
+    "regression": {
+      "n_models": 189,
+      "best_model": "StackedEnsemble_AllModels_3_AutoML_2_20261114_164504",
+      "best_algo": "StackedEnsemble",
+      "cv_mae": 7.5611,
+      "cv_rmse": 10.0733,
+      "test_mae": 9.2528,
+      "test_rmse": 11.7624,
+      "test_r2": 0.1601,
+      "test_pr_auc": 0.3056,
+      "algo_counts": {
+        "GBM": 163,
+        "DeepLearning": 13,
+        "StackedEnsemble": 10,
+        "DRF": 2,
+        "GLM": 1
+      },
+      "leaderboard_top5": [
+        {
+          "model_id": "StackedEnsemble_AllModels_3_AutoML_2_20261114_164504",
+          "algo": "StackedEnsemble",
+          "mae": 7.5611,
+          "rmse": 10.0733,
+          "mse": 101.4707,
+          "test_mae": 9.2528,
+          "training_time_ms": 540
+        },
+        {
+          "model_id": "StackedEnsemble_AllModels_4_AutoML_2_20261114_164504",
+          "algo": "StackedEnsemble",
+          "mae": 7.5656,
+          "rmse": 10.081,
+          "mse": 101.626,
+          "test_mae": 9.2296,
+          "training_time_ms": 547
+        },
+        {
+          "model_id": "StackedEnsemble_AllModels_5_AutoML_2_20261114_164504",
+          "algo": "StackedEnsemble",
+          "mae": 7.619,
+          "rmse": 10.1141,
+          "mse": 102.2941,
+          "test_mae": 8.9265,
+          "training_time_ms": 4074
+        },
+        {
+          "model_id": "StackedEnsemble_BestOfFamily_4_AutoML_2_20261114_164504",
+          "algo": "StackedEnsemble",
+          "mae": 7.7154,
+          "rmse": 10.1865,
+          "mse": 103.7652,
+          "test_mae": 9.9689,
+          "training_time_ms": 259
+        },
+        {
+          "model_id": "StackedEnsemble_BestOfFamily_5_AutoML_2_20261114_164504",
+          "algo": "StackedEnsemble",
+          "mae": 7.8265,
+          "rmse": 10.3071,
+          "mse": 106.2359,
+          "test_mae": 9.8203,
+          "training_time_ms": 779
+        }
+      ]
+    }
+  },
+  "total_models_trained": 411,
+  "minutes_budget": 15.0,
+  "seconds": 1550
+}
