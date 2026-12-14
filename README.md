@@ -4,7 +4,7 @@
 
 🇷🇺 Русский · [🇷🇴 Română](README.ro.md) · [🇬🇧 English](README.en.md)
 
-[![tests](https://github.com/Dwarfpt/Machine-Learning-Master/actions/workflows/tests.yml/badge.svg)](https://github.com/Dwarfpt/Machine-Learning-Master/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![XGBoost](https://img.shields.io/badge/model-XGBoost-EB6C2D) ![SHAP](https://img.shields.io/badge/XAI-SHAP-8A2BE2) ![LLM](https://img.shields.io/badge/agent-Qwen2.5%20%C2%B7%20llama--cpp-4B5563) ![n8n](https://img.shields.io/badge/RPA-n8n-EA4B71?logo=n8n&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Compose%20%2B%20GPU-2496ED?logo=docker&logoColor=white)
+[![tests](https://github.com/Dwarfpt/Machine-Learning-Master/actions/workflows/tests.yml/badge.svg)](https://github.com/Dwarfpt/Machine-Learning-Master/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![LightGBM](https://img.shields.io/badge/model-LightGBM-EB6C2D) ![SHAP](https://img.shields.io/badge/XAI-SHAP-8A2BE2) ![LLM](https://img.shields.io/badge/agent-Qwen2.5%20%C2%B7%20llama--cpp-4B5563) ![n8n](https://img.shields.io/badge/RPA-n8n-EA4B71?logo=n8n&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Compose%20%2B%20GPU-2496ED?logo=docker&logoColor=white)
 
 End-to-end ML-система: **Данные → ML → Прогноз → Объяснение (SHAP) → AI-агент → Действие (n8n, Human-in-the-loop)**.
 Издатель видеоигр **до релиза** оценивает вероятность того, что игра получит негативный отзыв критиков, понимает *почему*,
@@ -68,6 +68,7 @@ flowchart LR
 | 7 | Бонус | MLflow, Docker Compose + GPU, data drift (PSI), оценка качества агента, pytest + GitHub Actions |
 
 Разбор замечаний преподавателя (метрики, выборка, модели, AI agent vs Agentic AI, RAG, RPA) — [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+Пояснительная записка (Word/PDF) и презентация к защите (PowerPoint/PDF, 15 слайдов) — [docs/report/](docs/report/).
 
 ## Данные
 
@@ -318,7 +319,7 @@ negative-review-guard/
 ├── n8n/                    # workflow n8n, генератор, setup-скрипт, SMTP Mailpit
 ├── models/                 # GGUF-модель для агента (не в git)
 ├── automl/                 # PyCaret AutoML (Python 3.11, .venv-automl)
-├── docs/                   # DEMO.md, METHODOLOGY.md, kb/ (база знаний), examples/
+├── docs/                   # DEMO.md, METHODOLOGY.md, kb/ (база знаний), examples/, report/ (записка и слайды)
 ├── notebooks/              # 01 EDA и моделирование, 02 AutoML PyCaret (выполненные)
 ├── tests/                  # pytest
 ├── data/ artifacts/ reports/
