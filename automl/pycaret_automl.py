@@ -1,4 +1,4 @@
-"""AutoML with PyCaret: try ~15 classifiers and ~15 regressors automatically, tune the winner, blend and stack.
+"""AutoML with PyCaret: try the available classifiers and regressors (8 + 16 in our run) automatically, tune the winner, blend and stack.
 
 Runs in its own Python 3.11 environment (PyCaret 3.3 does not support Python 3.12+):
     .venv-automl\\Scripts\\python automl\\pycaret_automl.py

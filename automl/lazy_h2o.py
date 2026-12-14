@@ -1,6 +1,6 @@
 """AutoML with LazyPredict (~30+ sklearn/boosting models) and H2O AutoML (dozens/hundreds of models + ensembles).
 
-Runs in the Python 3.11 AutoML environment (requires Java 21 for H2O):
+Runs in the Python 3.11 AutoML environment (requires Java 17 for H2O):
     .venv-automl\\Scripts\\python automl\\lazy_h2o.py --minutes 15
 Input : data/processed/train.csv, test.csv  (from `python -m nrg.export_dataset`)
 Output: reports/automl_lazy_classification.csv, reports/automl_lazy_regression.csv,

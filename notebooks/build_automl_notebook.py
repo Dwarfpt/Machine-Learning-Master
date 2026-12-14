@@ -13,7 +13,7 @@ cells = [
 2. **LazyPredict** — экспресс-бенчмарк всех классификаторов и регрессоров `scikit-learn` (+ бустинги) с кастомной метрикой **PR-AUC**.
 3. **H2O AutoML** — промышленный AutoML-движок (GBM, XGBoost, DRF, XRT, GLM, DeepLearning + StackedEnsemble), обучающий десятки и сотни моделей с оптимизацией **AUCPR**.
 
-Все инструменты работают на **тех же признаках** (`FEATURE_COLS`) и **том же разбиении по времени** (обучение до 2012 года, тест 2013–2016), что и основной пайплайн. Окружение — `.venv-automl` (Python 3.11 + Java 21)."""),
+Все инструменты работают на **тех же признаках** (`FEATURE_COLS`) и **том же разбиении по времени** (обучение до 2012 года, тест 2013–2016), что и основной пайплайн. Окружение — `.venv-automl` (Python 3.11 + Java 17)."""),
     ("code", """import json, sys, pandas as pd
 from pathlib import Path
 from sklearn.metrics import average_precision_score
