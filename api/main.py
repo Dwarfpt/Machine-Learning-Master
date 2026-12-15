@@ -19,6 +19,12 @@ from nrg.drift import drift_report  # noqa: E402
 from nrg.i18n import measure_name  # noqa: E402
 from nrg.predict import get_predictor  # noqa: E402
 
+
+def _records(df):
+    """DataFrame -> list of dicts with NaN replaced by None (NaN is not valid JSON)."""
+    return df.astype(object).where(df.notna(), None).to_dict(orient="records")
+
+
 app = FastAPI(title="Negative Review Guard API", version="1.0",
               description="Prediction of negative critic reviews for video games + automated preventive measures")
 
@@ -91,7 +97,7 @@ def agent(req: AgentRequest):
 
 @app.get("/actions")
 def list_actions(status: str | None = None):
-    return db.list_actions(status).to_dict(orient="records")
+    return _records(db.list_actions(status))
 
 
 _PAGE = """<html><body style="font-family:sans-serif;max-width:560px;margin:60px auto">
@@ -145,7 +151,7 @@ def data_refresh():
 
 @app.get("/data/refresh/history")
 def data_refresh_history(limit: int = 20):
-    return refresh.history(limit).to_dict(orient="records")
+    return _records(refresh.history(limit))
 
 
 @app.get("/kb/search")
