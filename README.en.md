@@ -62,7 +62,7 @@ flowchart LR
 | 7 | Bonus | MLflow, Docker Compose + GPU, data drift (PSI), agent quality evaluation, pytest + GitHub Actions |
 
 How the instructor's remarks were addressed (metrics, sampling, models, AI agent vs Agentic AI, RAG, RPA): [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (in Russian).
-Thesis report (Word/PDF) and defense slides (PowerPoint/PDF, 15 slides): [docs/report/](docs/report/)
+Defense materials — [docs/report/](docs/report/): slides (7), thesis report, defense prep; PDFs in `pdf/`, extended 15-slide deck in `extra/`, build scripts in `_source/`.
 
 ## Data
 | Source | Rows | What it provides |

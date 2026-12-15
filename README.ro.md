@@ -62,7 +62,7 @@ flowchart LR
 | 7 | Bonus | MLflow, Docker Compose + GPU, data drift (PSI), evaluarea calității agentului, pytest + GitHub Actions |
 
 Analiza observațiilor profesorului (metrici, eșantionare, modele, AI agent vs Agentic AI, RAG, RPA) — [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (în limba rusă).
-Raportul tezei (Word/PDF) și prezentarea pentru susținere (PowerPoint/PDF, 15 diapozitive): [docs/report/](docs/report/)
+Materiale pentru susținere — [docs/report/](docs/report/): prezentare (7 diapozitive), raportul tezei, pregătire; PDF în `pdf/`, prezentare extinsă (15) în `extra/`, scripturi în `_source/`.
 
 ## Date
 | Sursă | Rânduri | Ce oferă |

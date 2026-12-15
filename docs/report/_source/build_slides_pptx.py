@@ -28,8 +28,8 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-OUT = HERE / "Negative_Review_Guard_slides.pptx"
+ROOT = HERE.parents[2]
+OUT = HERE.parent / "extra" / "Negative_Review_Guard_slides.pptx"
 IMG = ROOT / "docs" / "img"
 FONTS_DIR = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
 

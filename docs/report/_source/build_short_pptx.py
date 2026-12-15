@@ -26,7 +26,7 @@ from pptx import Presentation  # noqa: E402
 from pptx.util import Emu  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "NRG_zashchita_7_slides.pptx"
+OUT = HERE.parent / "NRG_zashchita_7_slides.pptx"
 
 
 def _flow(c, x, y, w, h, head, sub, fill=CARD, line=BORDER, hcol=TEXT, scol=TEXT2, hsize=15, ssize=12):

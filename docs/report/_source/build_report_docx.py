@@ -2,8 +2,8 @@
 """Генератор пояснительной записки (ГОСТ 7.32-2017) к проекту Negative Review Guard.
 
 Запуск из корня проекта:
-    .venv\\Scripts\\python.exe docs\\report\\build_report_docx.py            # .docx + обновление оглавления и PDF в Word
-    .venv\\Scripts\\python.exe docs\\report\\build_report_docx.py --no-word  # только .docx (оглавление не обновлено)
+    .venv\\Scripts\\python.exe docs\\report\\_source\\build_report_docx.py            # .docx + обновление оглавления и PDF в Word
+    .venv\\Scripts\\python.exe docs\\report\\_source\\build_report_docx.py --no-word  # только .docx (оглавление не обновлено)
 
 Все числа берутся из файлов проекта: artifacts/*.json, reports/*.json и *.csv, artifacts/model.joblib (метаданные),
 data/games.db (только чтение), docs/DEMO.md. Рисунки строятся в docs/report/img/.
@@ -33,11 +33,11 @@ from docx.oxml import OxmlElement, parse_xml  # noqa: E402
 from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Cm, Mm, Pt, RGBColor  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = Path(__file__).resolve().parent
-IMG = OUT_DIR / "img"
+ROOT = Path(__file__).resolve().parents[3]
+OUT_DIR = Path(__file__).resolve().parents[1]
+IMG = Path(__file__).resolve().parent / "img"
 DOCX = OUT_DIR / "Negative_Review_Guard_report.docx"
-PDF = OUT_DIR / "Negative_Review_Guard_report.pdf"
+PDF = OUT_DIR / "pdf" / "Negative_Review_Guard_report.pdf"
 sys.path.insert(0, str(ROOT))
 
 TEXT_W_CM = 16.5  # 210 - 30 - 15 мм
@@ -1338,7 +1338,7 @@ def main():
     rep.doc.save(DOCX)
     print("DOCX:", DOCX, stats)
     if not args.no_word:
-        ps = OUT_DIR / "update_toc_export_pdf.ps1"
+        ps = Path(__file__).resolve().parent / "update_toc_export_pdf.ps1"
         res = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps),
                               "-Docx", str(DOCX), "-Pdf", str(PDF)], capture_output=True, text=True)
         print(res.stdout.strip(), res.stderr.strip())
