@@ -1,598 +1,569 @@
 # -*- coding: utf-8 -*-
-r"""Короткая презентация к защите (7 слайдов, структура CRISP-DM) — «Negative Review Guard».
+r"""Короткая презентация к защите (7 слайдов) — «Negative Review Guard», стиль E «Тёплый редакционный».
 
 Запуск из корня проекта:
-    .venv\Scripts\python.exe docs\report\build_short_pptx.py
+    .venv\Scripts\python.exe docs\report\_source\build_short_pptx.py
+    powershell -File docs\report\_source\export_short_pptx.ps1      # PDF (и PNG при -PngDir)
 
-Стиль, палитра и вспомогательные функции импортируются из build_slides_pptx.py (тот же каталог).
-Цифры — из docs/report/slides_outline.md, docs/report/Podgotovka_k_zashchite.docx, artifacts/ и reports/.
+Стиль: фон #F6EFE4, тёмно-синий #13233F, терракота #A8401F, вторичный #4F5566;
+Playfair Display — заголовки и цифры, PT Sans — текст (TTF лежат в _source/fonts/).
+Все графики — нативные фигуры PowerPoint, без таблиц и картинок.
 Результат: docs/report/NRG_zashchita_7_slides.pptx — 16:9, заметки докладчика на каждом слайде.
 """
 from __future__ import annotations
 
-import sys
+import datetime as dt
+import re
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import build_slides_pptx as B  # noqa: E402
-from build_slides_pptx import (  # noqa: E402
-    BG_DARK, BLUE, BLUE_D, BORDER, BOTTOM, CARD, CW, DARK2, F_BODY, F_HEAD, F_MONO, GRAY, GRAY_L, HL_BLUE,
-    HL_ORANGE, IMG, ML, NBSP, ORANGE, ORANGE_D, ROW_ALT, SH, SW, TEXT, TEXT2, TEXT2_D, TRACK, WHITE,
-    arrow, bar_chart, card, core_props, deco_grid, eyebrow, fill_tf, frame, group, label, nb, picture, rect,
-    scale_masters, set_bg, set_title, setup_theme, table, tbox, text_w,
-)
-from pptx import Presentation  # noqa: E402
-from pptx.util import Emu  # noqa: E402
+from lxml import etree
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "NRG_zashchita_7_slides.pptx"
 
+# ----------------------------------------------------------------------------- стиль
+BG = RGBColor(0xF6, 0xEF, 0xE4)
+NAVY = RGBColor(0x13, 0x23, 0x3F)
+TERRA = RGBColor(0xA8, 0x40, 0x1F)
+GRAY = RGBColor(0x4F, 0x55, 0x66)
+BEIGE = RGBColor(0xC9, 0xBB, 0xA6)
+RULE = RGBColor(0xC6, 0xC4, 0xC0)   # #13233F с прозрачностью 25% на фоне #F6EFE4
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
-def _flow(c, x, y, w, h, head, sub, fill=CARD, line=BORDER, hcol=TEXT, scol=TEXT2, hsize=15, ssize=12):
-    shp = rect(c, x, y, w, h, fill=fill, line=line, line_w=1.0, radius=0.1)
-    fill_tf(shp.text_frame, [[(head, dict(font=F_HEAD, size=hsize, color=hcol))],
-                             [(sub, dict(size=ssize, color=scol))]],
-            margins=(0.08, 0.04, 0.08, 0.04), anchor="m", align="c", ls=1.0)
+SERIF = "Playfair Display"
+SANS = "PT Sans"
+
+SW, SH = 13.333, 7.5
+L, R = 0.75, 13.333 - 0.75
+CW = R - L
+NB = " "
+
+AUTHOR = "Димитриу Эдуард"
+SIGN = "Димитриу Эдуард · группа IASD 2602 R"
+
+
+# ----------------------------------------------------------------------------- примитивы
+_SHORT = re.compile(r"(?<![\w-])([А-Яа-яЁё]{1,2}) ")
+
+
+def typo(t):
+    """Неразрывные пробелы: после коротких предлогов/союзов и перед тире — без висящих слов."""
+    t = _SHORT.sub(lambda m: m.group(1) + NB, t)
+    return t.replace(" — ", NB + "— ")
+
+
+def _set_font(run, font, size, bold=False, italic=False, color=NAVY, spc=None):
+    f = run.font
+    f.name = font
+    f.size = Pt(size)
+    f.bold = bold
+    f.italic = italic
+    f.color.rgb = color
+    rpr = run._r.get_or_add_rPr()
+    rpr.set("lang", "ru-RU")
+    for tag in ("a:ea", "a:cs"):
+        el = rpr.find(qn(tag))
+        if el is None:
+            el = etree.SubElement(rpr, qn(tag))
+        el.set("typeface", font)
+    if spc is not None:
+        rpr.set("spc", str(int(spc * 100)))
+
+
+def text(s, x, y, w, h, paras, *, anchor="t", align="l", ls=1.0, name=None, **default):
+    """paras: str | list[para]; para: str | list[run] | dict(runs=..., align=, sb=); run: str | (str, style)."""
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    if name:
+        tb.name = name
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.auto_size = MSO_AUTO_SIZE.NONE
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = {"t": MSO_ANCHOR.TOP, "m": MSO_ANCHOR.MIDDLE, "b": MSO_ANCHOR.BOTTOM}[anchor]
+    if isinstance(paras, str):
+        paras = [paras]
+    for i, para in enumerate(paras):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        pal, sb = align, 0
+        if isinstance(para, dict):
+            pal, sb = para.get("align", align), para.get("sb", 0)
+            para = para["runs"]
+        if isinstance(para, str):
+            para = [para]
+        p.alignment = {"l": PP_ALIGN.LEFT, "c": PP_ALIGN.CENTER, "r": PP_ALIGN.RIGHT}[pal]
+        p.line_spacing = ls
+        if sb:
+            p.space_before = Pt(sb)
+        for run in para:
+            t, st = (run, {}) if isinstance(run, str) else run
+            st = {**default, **st}
+            for k, piece in enumerate(t.split("\v")):
+                if k:
+                    p.add_line_break()
+                if not piece:
+                    continue
+                r = p.add_run()
+                r.text = typo(piece)
+                _set_font(r, st.get("font", SANS), st.get("size", 18), st.get("bold", False),
+                          st.get("italic", False), st.get("color", NAVY), st.get("spc"))
+    return tb
+
+
+def rect(s, x, y, w, h, fill, name=None):
+    shp = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = fill
+    shp.line.fill.background()
+    shp.shadow.inherit = False
+    if name:
+        shp.name = name
     return shp
 
 
+def line(s, x1, y1, x2, y2, color=NAVY, w=1.5, dash=None, arrow=False, name=None):
+    c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = color
+    c.line.width = Pt(w)
+    if dash:
+        c.line.dash_style = dash
+    sppr = c._element.spPr
+    if sppr.find(qn("a:effectLst")) is None:
+        etree.SubElement(sppr, qn("a:effectLst"))
+    if arrow:
+        ln = c.line._get_or_add_ln()
+        tail = etree.SubElement(ln, qn("a:tailEnd"))
+        tail.set("type", "triangle")
+        tail.set("w", "med")
+        tail.set("len", "med")
+    if name:
+        c.name = name
+    return c
+
+
+def header(s, rubric):
+    text(s, L, 0.5, 7.5, 0.34, rubric.upper(), size=16, bold=True, color=TERRA, spc=3, name="Рубрика")
+    text(s, R - 5.0, 0.5, 5.0, 0.34, "NEGATIVE REVIEW GUARD", align="r", size=16, bold=True, color=NAVY,
+         spc=3, name="Проект")
+    line(s, L, 0.94, R, 0.94, NAVY, 1.5, name="Линейка шапки")
+
+
+def title(s, runs, y=1.12, size=32, h=0.75, w=CW):
+    return text(s, L, y, w, h, [runs], font=SERIF, size=size, bold=True, color=NAVY, ls=1.0,
+                name="Заголовок")
+
+
+def accent(t):
+    return (t, dict(italic=True, color=TERRA))
+
+
+def bars(s, x, y, w, rows, *, label_w, vmax, pitch, bar_h, fmt, label_size=16, value_inside=True,
+         colors=None, avg=None, avg_label=None, name="График"):
+    """Горизонтальные столбцы нативными прямоугольниками. rows: [(label, value, color|None)]."""
+    bx = x + label_w
+    bw = w - label_w
+    if avg is not None:
+        ax = bx + bw * avg / vmax
+        top = y - 0.12
+        line(s, ax, top, ax, y + (len(rows) - 1) * pitch + bar_h + 0.06, NAVY, 1.5,
+             dash=MSO_LINE_DASH_STYLE.DASH, name=f"{name}: линия среднего")
+        text(s, ax - 1.2, top - 0.36, 2.4, 0.32, avg_label, align="c", size=16, bold=True, color=NAVY,
+             name=f"{name}: среднее")
+    for i, (lab, val, col) in enumerate(rows):
+        yy = y + i * pitch
+        text(s, x, yy, label_w - 0.1, bar_h, lab, anchor="m", size=label_size, bold=True, color=NAVY,
+             name=f"{name}: подпись {i + 1}")
+        ln = bw * val / vmax
+        fill = col or BEIGE
+        rect(s, bx, yy, ln, bar_h, fill, name=f"{name}: столбец {i + 1}")
+        dark = fill in (TERRA, NAVY)
+        if value_inside:
+            text(s, bx, yy, ln - 0.1, bar_h, fmt(val), anchor="m", align="r", size=16, bold=True,
+                 color=WHITE if dark else NAVY, name=f"{name}: значение {i + 1}")
+        else:
+            text(s, bx + ln + 0.1, yy, 1.2, bar_h, fmt(val), anchor="m", size=16, bold=True,
+                 color=TERRA if fill == TERRA else NAVY, name=f"{name}: значение {i + 1}")
+
+
+def notes(s, body):
+    s.notes_slide.notes_text_frame.text = " ".join(body.split())
+
+
+def bg(s):
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = BG
+
+
+def big(s, x, y, w, h, t, color=NAVY, size=66, name="Крупная цифра", align="l"):
+    return text(s, x, y, w, h, t, font=SERIF, size=size, bold=True, color=color, align=align, ls=0.9,
+                anchor="b", name=name)
+
+
+def comma(v, nd=1):
+    return f"{v:.{nd}f}".replace(".", ",")
+
+
 # ============================================================================= 1. Для чего
-def s1(s, n):
-    set_bg(s, BG_DARK)
-    deco_grid(s, 10.55, 0.55, cols=4, rows=3, size=0.42, gap=0.14,
-              accents={(0, 2): ORANGE_D, (2, 0): BLUE_D})
-    eyebrow(s, "МАГИСТЕРСКИЙ ПРОЕКТ · MACHINE LEARNING · 1 · ДЛЯ ЧЕГО", x=0.8, y=0.55, w=9.4, color=ORANGE_D)
-    set_title(s, "Negative Review Guard", WHITE, x=0.8, y=0.95, w=9.4, size=44, ls=1.0)
-    tbox(s, 0.8, 1.88, 9.6, 0.45,
-         "Риск плохого отзыва критиков — ещё до релиза игры",
-         size=20, color=TEXT2_D, ls=1.05, name="Подзаголовок")
-    y, h, gap = 2.6, 3.85, 0.25
-    cw = (SW - 1.6 - 3 * gap) / 4
-    pad = 0.28
-    iw = cw - 2 * pad
-    cards = []
-    # 1 — пользователь
-    x = 0.8
-    g = group(s, "Карточка: пользователь")
-    card(g, x, y, cw, h, dark=True)
-    label(g, x + pad, y + 0.25, iw, "ПОЛЬЗОВАТЕЛЬ", color=ORANGE_D)
-    tbox(g, x + pad, y + 0.7, iw, 3.0,
-         [[("Издатель видеоигр ", dict(font=F_HEAD, color=WHITE)), ("до релиза", dict(font=F_HEAD, color=ORANGE_D))],
-          {"runs": "Решает, какие игры доработать и куда вложить бюджет, пока ещё можно что-то изменить",
-           "color": TEXT2_D, "sb": 8}],
-         size=15, color=WHITE, ls=1.05)
-    # 2 — проблема
-    x += cw + gap
-    g = group(s, "Карточка: проблема")
-    card(g, x, y, cw, h, dark=True)
-    label(g, x + pad, y + 0.25, iw, "ПРОБЛЕМА", color=ORANGE_D)
-    tbox(g, x + pad, y + 0.62, iw, 0.7, "23%", font=F_HEAD, size=36, color=ORANGE_D)
-    tbox(g, x + pad, y + 1.3, iw, 0.6, "игр получают оценку критиков ниже 60", size=14, color=WHITE, ls=1.02)
-    tbox(g, x + pad, y + 2.05, iw, 0.7, "×2.2", font=F_HEAD, size=36, color=ORANGE_D)
-    tbox(g, x + pad, y + 2.73, iw, 0.95,
-         "ниже медианные продажи: " + nb("0.14 млн") + " против " + nb("0.31 млн") + " копий",
-         size=14, color=WHITE, ls=1.02)
-    # 3 — ценность
-    x += cw + gap
-    g = group(s, "Карточка: ценность")
-    card(g, x, y, cw, h, dark=True)
-    label(g, x + pad, y + 0.25, iw, "ЦЕННОСТЬ", color=ORANGE_D)
-    tbox(g, x + pad, y + 0.7, iw, 3.05,
-         ["1. Заранее найти рискованные игры",
-          {"runs": "2. Понять причины", "sb": 4},
-          {"runs": "3. Вложиться в окупающиеся меры:", "sb": 4},
-          {"runs": [("выгода = снижение риска × выручка под риском", dict(font=F_HEAD, color=ORANGE_D))], "sb": 2},
-          {"runs": "Дорогие меры — через менеджера", "sb": 6, "color": TEXT2_D}],
-         size=14, color=WHITE, ls=1.03)
-    # 4 — критерий успеха
-    x += cw + gap
-    g = group(s, "Карточка: критерий успеха")
-    card(g, x, y, cw, h, fill="22324F", dark=True)
-    label(g, x + pad, y + 0.25, iw, "КРИТЕРИЙ УСПЕХА", color=BLUE_D)
-    tbox(g, x + pad, y + 0.7, iw, 3.05,
-         ["• PR-AUC заметно выше доли провалов (лучше случайного выбора)",
-          {"runs": "• ловит большинство провалов", "sb": 4},
-          {"runs": "• каждая мера в плане окупается, дорогие утверждает человек", "sb": 4}],
-         size=14, color=WHITE, ls=1.03)
-    tbox(s, 0.8, 6.75, 6.0, 0.4, "[ФИО] · [Группа]", size=16, color=TEXT2_D, name="Автор")
-    tbox(s, SW - 0.8 - 3.0, 6.75, 3.0, 0.4, "2026", size=16, color=TEXT2_D, align="r", name="Год")
-    return ("Добрый день! Мой проект — Negative Review Guard. Пользователь — издатель видеоигр, у которого игра "
-            "ещё не вышла. Проблема в том, что 23% игр получают у критиков меньше 60 баллов, и медианные продажи "
-            "у них в 2,2 раза ниже: 0,14 миллиона копий против 0,31. Узнаём мы об этом только после релиза, когда "
-            "исправлять поздно. Поэтому система заранее находит рискованные игры, объясняет причины и предлагает "
-            "только те меры, которые окупаются, а дорогие отправляет на согласование менеджеру." + "\n\n"
-            "Свежие примеры 2023–2025 — почему это актуально (оценки Metacritic): Redfall (2023, Arkane Studios / "
-            "Bethesda, Xbox Series X) — 56: сильная студия и издатель, но новый для студии жанр кооперативного шутера. "
-            "The Lord of the Rings: Gollum (2023, Daedalic / Nacon, PS5) — 33: громкая лицензия, но студия известна в основном "
-            "квестами, а не экшеном. Skull and Bones (2024, Ubisoft Singapore, PS5) — 59: большой бюджет и долгий перенос релиза. "
-            "MindsEye (2025, Build A Rocket Boy) — 39 на PC, 29 на PS5: новая студия без истории оценок, хотя её основал "
-            "бывший продюсер GTA. И обратный пример: Balatro (2024, один разработчик LocalThunk, издатель Playstack) — 90 на PC. "
-            "Именно эти факторы — студия и издатель, сиквел или лицензия, платформа и время релиза — и есть "
-            "признаки нашей модели.")
+def s1(s):
+    header(s, "Глава 1 · Задача")
+    text(s, L, 1.2, 8, 0.45, "Negative Review Guard", font=SERIF, size=24, italic=True, bold=True,
+         color=TERRA, name="Название проекта")
+    text(s, L, 1.68, 8.6, 1.6, [["Риск провала игры видно ", accent("ещё до релиза")]], font=SERIF, size=48,
+         bold=True, color=NAVY, ls=0.95, name="Заголовок")
+
+    # две крупные цифры
+    y0 = 3.45
+    line(s, L, y0, R, y0, RULE, 1.0, name="Линейка над цифрами")
+    cols = [("23%", "игр получают у критиков меньше 60 баллов", TERRA, 5.9),
+            ("×2,2", "ниже продажи у таких игр", NAVY, 5.5)]
+    x = L
+    for i, (num, cap, col, cwid) in enumerate(cols):
+        big(s, x, y0 + 0.05, cwid, 1.08, num, col, size=72, name=f"Цифра {i + 1}")
+        text(s, x, y0 + 1.2, cwid - 0.3, 0.4, cap, size=20, color=GRAY, name=f"Подпись {i + 1}")
+        if i == 0:
+            line(s, x + cwid - 0.1, y0 + 0.2, x + cwid - 0.1, y0 + 1.6, RULE, 1.0, name="Разделитель цифр")
+        x += cwid + 0.25
+
+    # три шага — линия со стрелками
+    ys = 5.5
+    line(s, L, ys, R, ys, NAVY, 1.5, name="Линия шагов")
+    steps = [f"Найти рискованные{NB}игры", "Понять причины", "Вложиться в меры, которые окупаются"]
+    colw = CW / 3
+    for i, t in enumerate(steps):
+        x = L + i * colw
+        text(s, x, ys + 0.15, 0.4, 0.5, str(i + 1), font=SERIF, bold=True, color=TERRA, size=28, ls=0.9,
+             name=f"Шаг {i + 1}: номер")
+        text(s, x + 0.45, ys + 0.2, colw - 1.25, 0.75, t, size=20, bold=True, color=NAVY, ls=1.0,
+             name=f"Шаг {i + 1}")
+        if i < 2:
+            ax = x + colw - 0.68
+            line(s, ax, ys + 0.42, ax + 0.45, ys + 0.42, TERRA, 2.0, arrow=True, name=f"Стрелка {i + 1}")
+    text(s, L, 6.68, CW, 0.32, f"{SIGN} · 2026", size=16, color=GRAY, name="Подпись автора")
+
+    notes(s, """
+Здравствуйте, меня зовут Эдуард Димитриу, мой проект называется Negative Review Guard. Я делаю его для
+издателя, который за полгода до релиза решает, какие игры доработать и куда вложить деньги. Почти каждая
+четвёртая игра получает у критиков меньше 60 баллов, а медианные продажи у таких игр — 0,14 миллиона копий
+против 0,31 миллиона у остальных, то есть в 2,2 раза ниже. Успехом я считаю четыре вещи: модель заметно
+лучше случайного выбора, ловит большинство провалов, каждая предложенная мера окупается, а дорогие меры
+утверждает человек. Выгоду меры я считаю просто: снижение риска, умноженное на выручку под риском.
+""")
 
 
 # ============================================================================= 2. Данные
-# Рынок по нашим данным: data/games.db (только чтение), игры с оценкой критиков (n = 8 140), провал = оценка < 60.
-# Игра с несколькими жанрами учитывается в каждом из них; показаны жанры с n >= 200.
-GENRE_RISK = [("Приключения", 376, 29.5), ("Экшен", 2375, 28.3), ("Прочее (Misc)", 518, 26.6),
-              ("Платформер", 497, 26.2), ("Гонки", 773, 25.9), ("Файтинг", 409, 23.2), ("Головоломка", 226, 22.6),
-              ("Шутер", 926, 21.1), ("Симулятор", 434, 18.4), ("Спорт", 1245, 18.4), ("RPG", 798, 15.7),
-              ("Стратегия", 421, 14.3)]
-NEG_ALL = 23.3
+def s2(s):
+    header(s, "Глава 2 · Данные")
+    title(s, ["Учим модель только на том, что известно ", accent("до релиза")])
 
+    y0 = 2.05
+    nums = [(f"16{NB}552", "игры · Kaggle + CORGIS", NAVY), (f"8{NB}140", "с оценкой критиков", NAVY),
+            ("23%", "из них провал (< 60)", TERRA)]
+    cw3 = CW / 3
+    for i, (num, cap, col) in enumerate(nums):
+        x = L + i * cw3 + (0.3 if i else 0)
+        big(s, x, y0, cw3 - 0.4, 1.0, num, col, size=64, name=f"Цифра {i + 1}")
+        text(s, x, y0 + 1.06, cw3 - 0.5, 0.36, cap, size=18, color=GRAY, name=f"Подпись {i + 1}")
+        if i < 2:
+            xr = L + (i + 1) * cw3 - 0.05
+            line(s, xr, y0 + 0.05, xr, y0 + 1.45, RULE, 1.0, name=f"Разделитель {i + 1}")
+    line(s, L, 3.6, R, 3.6, NAVY, 1.0, name="Линейка")
 
-def s2(s, n):
-    top = frame(s, n, "2 · ДАННЫЕ И ИХ ОБРАБОТКА · DATA UNDERSTANDING + PREPARATION",
-                "8" + NBSP + "140 игр, дорелизные признаки, проверка «на будущем»")
-    gap = 0.2
-    pad = 0.25
-    lw = 6.3
-    liw = lw - 2 * pad
-    # A — источники и качество
-    y = top
-    ha = 1.4
-    g = group(s, "Карточка: источники и качество")
-    card(g, ML, y, lw, ha)
-    label(g, ML + pad, y + 0.15, liw, "2 ИСТОЧНИКА → SQLITE · 23 ПРОВЕРКИ", color=ORANGE)
-    tbox(g, ML + pad, y + 0.45, liw, 0.48,
-         [[(nb("16 552"), dict(font=F_HEAD, size=22, color=ORANGE)), (" игры  ·  ", dict(size=14)),
-           (nb("8 140"), dict(font=F_HEAD, size=22, color=ORANGE)), (" с оценкой  ·  ", dict(size=14)),
-           ("23%", dict(font=F_HEAD, size=22, color=ORANGE)), (" провалов", dict(size=14))]],
-         color=TEXT, anchor="b", name="Цифры данных")
-    tbox(g, ML + pad, y + 0.98, liw, 0.36,
-         "Kaggle " + nb("16 719") + " + CORGIS " + nb("1 212") + " · «tbd», дубли, игры «из будущего»",
-         size=13, color=TEXT2, name="Источники")
-    # B — признаки
-    y += ha + gap
-    hb = 1.35
-    g = group(s, "Карточка: признаки")
-    card(g, ML, y, lw, hb, dark=True)
-    tbox(g, ML + pad, y + 0.12, liw, 0.45,
-         [[("32 признака", dict(font=F_HEAD, size=20, color=WHITE)), ("  без утечки", dict(size=16, color=ORANGE_D))]])
-    tbox(g, ML + pad, y + 0.6, liw, hb - 0.66,
-         "Только известное до релиза: платформа, жанр, студия, сиквел. Продаж и оценок игроков нет, "
-         "история студии — по прошлым годам",
-         size=13, color=TEXT2_D, ls=1.03, name="Признаки")
-    # C — временное разбиение
-    y += hb + gap
-    hc = BOTTOM - y
-    g = group(s, "Временное разбиение")
-    card(g, ML, y, lw, hc)
-    label(g, ML + pad, y + 0.15, liw, "ВРЕМЕННОЕ РАЗБИЕНИЕ · ТОЛЬКО ПРОШЛОЕ", color=ORANGE)
-    by, bh = y + 0.5, 0.5
-    tr = liw * 7149 / 8140
-    b1 = rect(g, ML + pad, by, tr - 0.04, bh, fill=BLUE, radius=0.08)
-    fill_tf(b1.text_frame, [[("Обучение ≤ 2012 · ", dict(font=F_HEAD)), (nb("7 149") + " игр · 24.6%", {})]],
-            anchor="m", align="c", size=14, color=WHITE)
-    b2 = rect(g, ML + pad + tr, by, liw - tr, bh, fill=ORANGE, radius=0.08)
-    fill_tf(b2.text_frame, [[("Тест", dict(font=F_HEAD))]], anchor="m", align="c", size=13, color=WHITE)
-    tbox(g, ML + pad, by + bh + 0.05, liw, 0.3,
-         [[("5-fold CV на обучении", dict(color=BLUE)),
-           ("  ·  тест 2013–2016: 991 игра, 14.2%", dict(color=ORANGE))]],
-         size=13, align="r", name="Подпись разбиения")
-    tbox(g, ML + pad, by + bh + 0.38, liw, 0.3,
-         [[("Дисбаланс → ", dict(font=F_HEAD, color=TEXT)),
-           ("веса классов, PR-AUC, отдельный порог", dict(color=TEXT2))]],
-         size=13, name="Дисбаланс")
-    # правая колонка — рынок по нашим данным
-    rx = ML + lw + 0.25
-    rw = SW - ML - rx
-    riw = rw - 2 * pad
-    g = group(s, "Карточка: рынок по нашим данным")
-    card(g, rx, top, rw, BOTTOM - top)
-    label(g, rx + pad, top + 0.15, riw, "РЫНОК ПО НАШИМ ДАННЫМ · % ПРОВАЛОВ", color=ORANGE)
-    tbox(g, rx + pad, top + 0.45, riw, 0.3,
-         "оценка < 60 · в скобках — число игр · в среднем " + nb(f"{NEG_ALL}%"),
-         size=12, color=TEXT2, name="Подпись рынка")
-    cats = [f"{nm} ({k:,})".replace(",", NBSP) for nm, k, _ in GENRE_RISK]
-    vals = [v for _, _, v in GENRE_RISK]
-    cols = [ORANGE if v > NEG_ALL else GRAY for v in vals]
-    chy = top + 0.72
-    chh = 3.0
-    bar_chart(s, rx + 0.1, chy, rw - 0.2, chh, cats, vals, cols, fmt="0.0", vmax=36, gap=35,
-              cat_size=12, lbl_size=12, hi=0, inner=(0.47, 0.0, 0.43, 1.0), name="График: провалы по жанрам")
-    iy = chy + chh + 0.06
-    tbox(g, rx + pad, iy, riw, BOTTOM - iy - 0.08,
-         [{"runs": [("Сиквелы: ", dict(font=F_HEAD, color=TEXT)),
-                    ("14.3% провалов (n = " + nb("2 163") + ") против 26.6% у новых игр (n = " + nb("5 977") + ")",
-                     dict(color=TEXT2))], "sa": 3},
-          {"runs": [("Экшен: ", dict(font=F_HEAD, color=TEXT)),
-                    ("риск выше среднего, а доля жанра выросла с 17% игр (1996–2004) до 32–35% (2005–2016)",
-                     dict(color=TEXT2))]}],
-         size=13, ls=1.02, name="Выводы рынка")
-    return ("Данные — два открытых источника: Kaggle с оценками Metacritic и продажами и CORGIS с длиной игры. "
-            "Я свёл их в базу SQLite: 16 552 игры, из них 8 140 с оценкой критиков, провалов — 23%. До обучения прошло "
-            "23 проверки качества — пропуски, «tbd» в числовых полях, дубли и игры «из будущего». Главный принцип — "
-            "никакой утечки: 32 признака, только то, что известно до релиза, а история студии считается лишь по "
-            "прошлым годам. Проверка честная — по времени: учимся на играх до 2012 года, тестируем на 2013–2016, "
-            "дисбаланс учитываем весами и метрикой PR-AUC.\n\n"
-            "Справа — анализ рынка по нашим же данным (8 140 игр с оценкой, провал — оценка ниже 60; игра с "
-            "несколькими жанрами считается в каждом). Рискованнее всего приключения (29,5%, n = 376), экшен "
-            "(28,3%, n = 2 375), платформеры и гонки; надёжнее — RPG (15,7%, n = 798) и стратегии (14,3%, n = 421). "
-            "Сиквелы проваливаются почти вдвое реже новых игр: 14,3% против 26,6%, средняя оценка 73,7 против 67,3 — "
-            "поэтому «сиквел» есть среди признаков модели.\n\n"
-            "Эпохи — доля игр жанра среди игр с оценкой (1996–2004 / 2005–2010 / 2011–2016; n = 2 341 / 3 985 / 1 810): "
-            "экшен 17,3 → 34,9 → 32,0%; спорт 18,5 → 15,6 → 10,4%; гонки 13,7 → 8,6 → 6,1%; шутеры 11,3 → 10,4 → 13,7%; "
-            "RPG 7,5 → 10,6 → 10,9%. Доля провалов по эпохам: 21,1% → 27,3% → 17,7% — пик в 2005–2010, это тот же "
-            "тренд, который модель видит через год релиза.\n\n"
-            "Возраст консоли (без PC, n = 7 442): 0–1 год — 24,2% (n = 1 601), 2–3 — 24,1% (n = 2 855), "
-            "4–5 — 26,2% (n = 1 955), 6 лет и больше — 24,2% (n = 1 031). Сам по себе возраст платформы почти не "
-            "влияет, у PC провалов всего 9,0% (n = 698); в модели этот признак работает в сочетании с другими.")
+    # слева: шкала времени
+    lw = 4.6
+    text(s, L, 3.82, lw, 0.85, ["Проверяем на будущем,", "как в жизни"], font=SERIF, size=22, italic=True,
+         bold=True, color=NAVY, ls=1.0, name="Подпись шкалы")
+    yt = 4.95
+    w_tr = 2.4
+    w_te = lw - w_tr - 0.06
+    text(s, L, yt, w_tr, 0.7, [[("Обучение", dict(bold=True)), " · до 2012"], f"7{NB}149 игр"], size=18,
+         color=NAVY, ls=1.0, name="Обучение")
+    text(s, L + w_tr + 0.06, yt, w_te + 0.1, 0.7, [[("Тест", dict(bold=True)), " · 2013–2016"], "991"], size=18,
+         color=TERRA, ls=1.0, name="Тест")
+    rect(s, L, yt + 0.78, w_tr, 0.09, NAVY, name="Шкала: обучение")
+    rect(s, L + w_tr + 0.06, yt + 0.78, w_te, 0.09, TERRA, name="Шкала: тест")
+
+    # слева внизу: вывод про сиквелы
+    text(s, L, 6.1, lw, 0.85, [[("Сиквелы проваливаются почти вдвое реже: ", dict(italic=True)),
+                                ("14% против 27%", dict(bold=True, color=TERRA))]], font=SERIF, size=20,
+         color=NAVY, ls=1.0, name="Вывод про сиквелы")
+
+    # справа: график
+    gx = 5.75
+    gw = R - gx
+    text(s, gx, 3.8, 3.8, 0.4, "Где чаще провалы, %", font=SERIF, size=20, bold=True, color=NAVY,
+         name="График: заголовок")
+    avg = 23.3
+    rows = [("Приключения", 29.5), ("Экшен", 28.3), ("Гонки", 25.9), ("Шутер", 21.1), ("Спорт", 18.4),
+            ("RPG", 15.7), ("Стратегия", 14.3)]
+    bars(s, gx, 4.42, gw, [(n, v, TERRA if v > avg else None) for n, v in rows], label_w=1.75, vmax=32,
+         pitch=0.36, bar_h=0.29, fmt=lambda v: comma(v), avg=avg, avg_label="среднее 23,3",
+         name="Провалы по жанрам")
+
+    notes(s, """
+Я объединил два набора, Kaggle и CORGIS, в базу SQLite и сделал к ней API. Перед обучением прошёл 23 проверки
+качества: убрал значения tbd, дубли и игры «из будущего». Модель видит 32 признака без утечки — платформу,
+жанр, студию, сиквел, — причём историю студии я считаю только по прошлым годам. Данные делю по времени:
+учусь на играх до 2012 года, проверяю на 2013–2016, а внутри обучающей части использую пятикратную
+кросс-валидацию. Провалов меньше четверти, поэтому я ставлю веса классов, смотрю на PR-AUC и подбираю порог
+отдельно. Ещё важно, что доля экшена выросла с 17% до 32–35%, так что тестовые годы заметно отличаются от
+обучающих.
+""")
 
 
 # ============================================================================= 3. Моделирование
-CV_MODELS = [("Константа (baseline)", 0.246), ("Naive Bayes", 0.379), ("Дерево решений", 0.441),
-             ("Логистическая регрессия", 0.467), ("KNN", 0.470), ("SVM", 0.503), ("Random Forest", 0.539),
-             ("XGBoost", 0.540), ("LightGBM", 0.550), ("LightGBM + подбор", 0.574)]
+def s3(s):
+    header(s, "Глава 3 · Модели")
+    title(s, ["От простой модели к сложной: ", accent("что дал каждый шаг")])
 
+    # слева: три шага
+    lw = 4.4
+    steps = [f"11 моделей — лучшая{NB}LightGBM", f"Подбор параметров: 0,550{NB}→{NB}0,574", "Ансамбли не дали прироста"]
+    y = 2.2
+    for i, t in enumerate(steps):
+        yy = y + i * 1.25
+        line(s, L, yy, L + lw, yy, RULE, 1.0, name=f"Линейка шага {i + 1}")
+        text(s, L, yy + 0.12, 0.6, 0.9, str(i + 1), font=SERIF, size=44, bold=True, color=TERRA, ls=0.9,
+             name=f"Номер шага {i + 1}")
+        text(s, L + 0.75, yy + 0.2, lw - 0.75, 0.85, t, size=20, bold=True, color=NAVY, ls=1.05,
+             name=f"Шаг {i + 1}")
 
-def s3(s, n):
-    top = frame(s, n, "3 · МОДЕЛИРОВАНИЕ · MODELING",
-                "Три этапа моделирования, AutoML — как контроль")
-    lw = 6.75
-    gap = 0.2
-    steps = [
-        ("1", "11 моделей · 7 семейств, линейные и нелинейные",
-         "логистическая регрессия, деревья, KNN, SVM, бустинг",
-         "есть ли сигнал и нужна ли нелинейность?"),
-        ("2", "Подбор гиперпараметров",
-         "RandomizedSearch на 5-fold CV: LightGBM " + nb("0.550 → 0.574"),
-         "выжать максимум из лидера"),
-        ("3", "Ансамбли из 5 лучших",
-         "«3 из 5» 0.488 · усреднение вероятностей 0.574 · стекинг 0.486",
-         "помогает ли объединение моделей?"),
-    ]
-    sh = 1.12
-    y = top
-    for num, head, body, why in steps:
-        g = group(s, f"Этап {num}")
-        card(g, ML, y, lw, sh)
-        B.badge(g, ML + 0.42, y + sh / 2, 0.48, ORANGE, num, size=16)
-        tbox(g, ML + 0.85, y + 0.12, lw - 1.05, 0.34, head, font=F_HEAD, size=16, color=TEXT)
-        tbox(g, ML + 0.85, y + 0.44, lw - 1.05, 0.66,
-             [body, [("Зачем: ", dict(font=F_HEAD, color=ORANGE)), (why, dict(color=ORANGE))]],
-             size=13, color=TEXT2, ls=1.0)
-        y += sh + 0.15
-    # альтернативы
-    ah = BOTTOM - y
-    aw = (lw - gap) / 2
-    g = group(s, "Регрессия")
-    card(g, ML, y, aw, ah, dark=True)
-    tbox(g, ML + 0.22, y + 0.12, aw - 0.4, ah - 0.2,
-         [[("Регрессия оценки 0–100", dict(font=F_HEAD, color=WHITE, size=15))],
-          [("MAE 8.3 балла на CV", dict(color=ORANGE_D))],
-          [("правило «< 60» ловит лишь ~19–20% провалов", dict(color=TEXT2_D))]],
-         size=13, ls=1.02)
-    g = group(s, "AutoML")
-    card(g, ML + aw + gap, y, aw, ah, dark=True)
-    tbox(g, ML + aw + gap + 0.22, y + 0.12, aw - 0.4, ah - 0.2,
-         [[("AutoML · 411 моделей", dict(font=F_HEAD, color=WHITE, size=15))],
-          [("LazyPredict 64 + H2O 347", dict(color=ORANGE_D))],
-          [("плюс PyCaret 24 — тот же сплит и признаки", dict(color=TEXT2_D))]],
-         size=13, ls=1.02)
-    # график
-    gx = ML + lw + 0.35
-    gw = SW - ML - gx
-    label(s, gx, top - 0.05, gw, "CV PR-AUC (5-FOLD), ЭТАПЫ 1–2", color=TEXT2, name="Подпись графика")
-    cats = [m for m, _ in CV_MODELS]
-    vals = [v for _, v in CV_MODELS]
-    cols = [GRAY_L] + [GRAY] * (len(vals) - 2) + [ORANGE]
-    bar_chart(s, gx, top + 0.3, gw, BOTTOM - top - 0.3, cats, vals, cols, fmt="0.000", vmax=0.72, gap=45,
-              cat_size=12, lbl_size=12, hi=len(vals) - 1, inner=(0.47, 0.0, 0.44, 1.0), name="График: CV PR-AUC")
-    return ("Моделирование я построил в три этапа, и в каждом был свой вопрос. Сначала 11 моделей из 7 семейств — "
-            "от логистической регрессии до бустинга, — чтобы понять, есть ли сигнал и нужна ли нелинейность; "
-            "нелинейные выиграли, лидер — LightGBM. Затем подбор гиперпараметров поднял её с 0,550 до 0,574 на "
-            "кросс-валидации. Третий этап — ансамбли: голосование «3 из 5» и стекинг оказались хуже, усреднение — "
-            "на уровне лучшей модели. Как независимый контроль я сделал регрессию оценки и AutoML — 411 моделей "
-            "LazyPredict и H2O плюс 24 PyCaret.")
+    # справа: график PR-AUC
+    gx = 5.75
+    gw = R - gx
+    text(s, gx, 2.1, gw, 0.4, "Качество на кросс-валидации (PR-AUC)", font=SERIF, size=20, bold=True,
+         color=NAVY, name="График: заголовок")
+    rows = [("Случайный выбор", 0.246, BEIGE), ("Логистическая регрессия", 0.467, NAVY),
+            ("Random Forest", 0.539, NAVY), ("LightGBM", 0.550, NAVY), ("LightGBM + подбор", 0.574, TERRA)]
+    bars(s, gx, 2.75, gw, rows, label_w=2.75, vmax=0.70, pitch=0.62, bar_h=0.42,
+         fmt=lambda v: comma(v, 3), value_inside=False, name="PR-AUC")
+
+    line(s, L, 6.05, R, 6.05, NAVY, 1.0, name="Линейка")
+    text(s, L, 6.25, CW, 0.4, [[("Проверка AutoML: ", dict(bold=True, color=TERRA)),
+                                ("435 моделей — тот же уровень", dict())]], size=20, color=NAVY,
+         name="Проверка AutoML")
+
+    notes(s, """
+Я сравнил 11 моделей из 7 семейств, и лучшей оказалась LightGBM. Подбор параметров поднял PR-AUC на
+кросс-валидации с 0,550 до 0,574. Ансамбли не помогли: голосование «3 из 5» дало 0,488, усреднение — те же
+0,574, стекинг — 0,486. Я пробовал и регрессию самой оценки: средняя ошибка 8,3 балла на кросс-валидации,
+но ловит она лишь 19–20% провалов. Для проверки я запустил AutoML — LazyPredict 64 модели, H2O 347 и PyCaret
+24, — и все 435 вышли на тот же уровень, значит, потолок задают данные, а не выбор алгоритма.
+""")
 
 
 # ============================================================================= 4. Оценка
-def s4(s, n):
-    top = frame(s, n, "4 · ОЦЕНКА МОДЕЛИРОВАНИЯ · EVALUATION",
-                "Вдвое лучше baseline, а потолок задают данные")
-    gap = 0.25
-    kh = 1.55
-    kw = (CW - 2 * gap) / 3
-    kpis = [
-        ([("0.294", dict(color=ORANGE)), (" vs ", dict(font=F_BODY, size=18, color=TEXT2)),
-          ("0.142", dict(color=TEXT2))], "тест PR-AUC (2013–2016) против baseline — доли провалов"),
-        ([("0.737", dict(color=ORANGE))], "тест ROC-AUC"),
-        ([("68%", dict(color=ORANGE)), (" провалов", dict(font=F_BODY, size=18, color=TEXT2))],
-         "находит рабочий порог 0.16 (96 из 141), точность 0.254"),
-    ]
-    for i, (num, txt) in enumerate(kpis):
-        x = ML + i * (kw + gap)
-        g = group(s, f"KPI {i + 1}")
-        card(g, x, top, kw, kh)
-        tbox(g, x + 0.28, top + 0.12, kw - 0.5, 0.7, [num], font=F_HEAD, size=34, anchor="b")
-        tbox(g, x + 0.28, top + 0.86, kw - 0.5, kh - 0.95, txt, size=14, color=TEXT2, ls=1.02)
-    y = top + kh + gap
-    hb = 0.55
-    ch = BOTTOM - hb - gap - y
-    cards = [
-        ("ПОЧЕМУ PR-AUC, А НЕ ACCURACY",
-         ["«Всегда не провал» даёт accuracy 86% — и не находит ни одного провала.",
-          "PR-AUC смотрит на редкий класс; её baseline = доля провалов."]),
-        ("ПОРОГ ПО F2",
-         ["Пропустить провал дороже ложной тревоги: F2 ценит полноту вдвое выше.",
-          "Порог 0.16 выбран на CV, не на тесте → 68% провалов."]),
-        ("ПОЧЕМУ LIGHTGBM",
-         ["Лучшая по CV; тест в выборе не участвует.",
-          "411+ моделей AutoML → тест 0.29–0.32: потолок у данных.",
-          "Точный SHAP и мгновенный what-if."]),
-    ]
-    for i, (hd, items) in enumerate(cards):
-        x = ML + i * (kw + gap)
-        g = group(s, f"Карточка: {hd}")
-        card(g, x, y, kw, ch)
-        label(g, x + 0.28, y + 0.18, kw - 0.5, hd, color=ORANGE)
-        tbox(g, x + 0.28, y + 0.58, kw - 0.5, ch - 0.65,
-             [{"runs": t, "sa": 5} for t in items], size=14, color=TEXT, ls=1.04)
-    g = group(s, "Честный вывод")
-    by = BOTTOM - hb
-    card(g, ML, by, CW, hb, dark=True)
-    tbox(g, ML + 0.3, by, CW - 0.6, hb,
-         [[("Честно: ", dict(font=F_HEAD, color=ORANGE_D)),
-           ("инструмент приоритизации, а не оракул — ложная тревога стоит лишь дешёвой проверки",
-            dict(color=WHITE))]], size=15, anchor="m")
-    return ("Как оценивать? Accuracy здесь обманчива: модель «всегда не провал» получает 86% и не находит ни одного "
-            "провала. Поэтому главная метрика — PR-AUC: на тесте 2013–2016 у нас 0,294 при базовой линии 0,142, "
-            "то есть примерно вдвое лучше, ROC-AUC 0,737. Порог я выбирал по F2, потому что пропустить провал "
-            "дороже ложной тревоги: при пороге 0,16 система находит 68% провалов, точность 0,254. Больше 411 "
-            "моделей AutoML упёрлись в тот же потолок 0,29–0,32 — значит, предел задают данные. Я оставил LightGBM: "
-            "она лучшая по кросс-валидации и даёт быстрый SHAP и what-if — это инструмент приоритизации, а не оракул.")
+def s4(s):
+    header(s, "Глава 4 · Оценка")
+    title(s, ["Модель находит ", accent("2 из 3 провалов")])
+
+    # слева: 68%
+    lw = 5.3
+    line(s, L, 2.15, L + lw, 2.15, RULE, 1.0, name="Линейка")
+    big(s, L - 0.05, 2.2, lw, 1.75, "68%", TERRA, size=120, name="68%")
+    # полоса 96 из 141
+    yb = 4.12
+    w96 = lw * 96 / 141
+    rect(s, L, yb, w96, 0.16, TERRA, name="Найдено 96")
+    rect(s, L + w96 + 0.04, yb, lw - w96 - 0.04, 0.16, BEIGE, name="Пропущено 45")
+    text(s, L, 4.45, lw, 0.85, "провалов найдено на тесте\v2013–2016 (96 из 141)", font=SERIF, size=22,
+         bold=True, color=NAVY, ls=1.05, name="Подпись 68%")
+
+    # справа: две карточки
+    cx = 6.75
+    cw = R - cx
+    line(s, cx, 2.15, R, 2.15, RULE, 1.0, name="Карточка 1: линейка")
+    text(s, cx, 2.3, cw, 0.75, [[("0,294", dict(color=TERRA)), (" против ", dict(size=26, color=GRAY)),
+                                 ("0,142", dict(color=GRAY))]], font=SERIF, size=40, bold=True, anchor="b",
+         name="Карточка 1: цифры")
+    text(s, cx, 3.12, cw, 0.4, "вдвое лучше случайного выбора (PR-AUC)", size=20, color=NAVY,
+         name="Карточка 1: текст")
+
+    line(s, cx, 3.85, R, 3.85, RULE, 1.0, name="Карточка 2: линейка")
+    text(s, cx, 4.0, 1.6, 0.75, "86%", font=SERIF, size=40, bold=True, color=GRAY, anchor="b",
+         name="Карточка 2: цифра")
+    text(s, cx, 4.82, cw, 1.0, [[("accuracy", dict(bold=True)),
+                                 " даёт ответ «провалов не будет» — и не находит ни одного."],
+                                [("Поэтому смотрим на PR-AUC.", dict(bold=True, color=TERRA))]],
+         size=20, color=NAVY, ls=1.05, name="Карточка 2: текст")
+
+    line(s, L, 6.05, R, 6.05, NAVY, 1.0, name="Линейка")
+    text(s, L, 6.25, CW, 0.4, [[("Ложная тревога", dict(bold=True)), " — лишняя проверка.   ",
+                                ("Пропущенный провал", dict(bold=True, color=TERRA)), " — потерянные продажи."]],
+         size=20, color=NAVY, name="Цена ошибок")
+
+    notes(s, """
+На тесте 2013–2016 модель нашла 96 провалов из 141, то есть 68%. Порог 0,16 я выбрал по метрике F2 на
+кросс-валидации, а не на тесте; точность при нём 0,254, ROC-AUC — 0,737. PR-AUC на тесте 0,294 ниже, чем
+0,574 на кросс-валидации, потому что это более поздние годы и провалов там меньше, 14,2%, но это всё равно
+вдвое лучше случайного выбора. Accuracy здесь обманывает: ответ «провалов не будет» даёт 86% и не находит ни
+одного провала. LightGBM я оставил, потому что она лучшая по кросс-валидации, даёт точные SHAP-объяснения и
+быстро считает сценарии «что будет, если». Это инструмент, чтобы решить, какие игры проверять первыми, а не
+оракул.
+""")
 
 
-# ============================================================================= 5. Объяснение и решение
-SHAP = [("История студии (ср. оценка)", 0.86), ("Год релиза (тренд)", 0.78), ("Опыт студии", 0.35),
-        ("Число платформ", 0.28), ("Сиквел", 0.27), ("Возраст платформы", 0.24), ("Ср. оценка издателя", 0.20)]
+# ============================================================================= 5. Причины и меры
+def s5(s):
+    header(s, "Глава 5 · Причины и меры")
+    title(s, ["Главный фактор риска — ", accent("студия, а не жанр")])
+
+    # слева: SHAP
+    gw = 6.6
+    text(s, L, 2.1, gw, 0.4, "Что сильнее всего влияет на риск", font=SERIF, size=20, bold=True, color=NAVY,
+         name="SHAP: заголовок")
+    rows = [("История студии", 0.86, TERRA), ("Год релиза", 0.78, NAVY), ("Опыт студии", 0.35, TERRA),
+            ("Число платформ", 0.28, NAVY), ("Сиквел", 0.27, NAVY)]
+    bars(s, L, 2.75, gw, rows, label_w=2.1, vmax=1.0, pitch=0.62, bar_h=0.42, fmt=lambda v: comma(v, 2),
+         value_inside=False, name="SHAP")
+
+    # справа: та же игра — другая студия
+    cx = 8.0
+    cw = R - cx
+    line(s, cx, 2.15, R, 2.15, RULE, 1.0, name="Студии: линейка")
+    text(s, cx, 2.25, cw, 0.45, "Та же игра — другая студия", font=SERIF, size=20, bold=True, italic=True,
+         color=NAVY, name="Студии: заголовок")
+    studios = [("Naughty Dog", "6%", NAVY), ("без студии", "16%", GRAY), ("FUN Labs", "24%", TERRA)]
+    for i, (n, v, col) in enumerate(studios):
+        yy = 2.95 + i * 0.95
+        text(s, cx, yy, 1.75, 0.85, v, font=SERIF, size=44, bold=True, color=col, anchor="m", ls=0.9,
+             name=f"Студия {i + 1}: риск")
+        text(s, cx + 1.85, yy, cw - 1.85, 0.85, n, size=20, bold=True, color=NAVY, anchor="m",
+             name=f"Студия {i + 1}: название")
+        if i < 2:
+            line(s, cx, yy + 0.9, R, yy + 0.9, RULE, 0.75, name=f"Студии: разделитель {i + 1}")
+
+    line(s, L, 6.05, R, 6.05, NAVY, 1.0, name="Линейка")
+    text(s, L, 6.25, CW, 0.4, [[("В план идут только окупающиеся меры. ", dict(bold=True)),
+                                "Дороже 50 тыс. $ — решает менеджер."]], size=20, color=NAVY,
+         name="Правило мер")
+
+    notes(s, """
+Объяснения SHAP показывают, что сильнее всего на риск влияют история студии и год релиза, а жанр в первую
+пятёрку не попал. Если взять одну и ту же игру и поменять только студию, риск меняется от 6% у Naughty Dog до
+24% у FUN Labs, а без студии он 16%. Меры я оцениваю в деньгах: разница вероятностей провала до и после
+меры, умноженная на выручку под риском, и в план беру не больше трёх окупающихся мер. Перенос релиза на три
+месяца даёт минус 25% к риску и стоит 300 тысяч долларов, расширенное тестирование — минус 15% за 60 тысяч,
+плейтест и превью — минус 10% и минус 5% за 25 и 15 тысяч. Эффект от контента и выбора платформ я проверяю
+через сценарии «что будет, если».
+""")
 
 
-def s5(s, n):
-    top = frame(s, n, "5 · ОБЪЯСНЕНИЕ И РЕШЕНИЕ · EXPLAINABLE AI + МОДУЛЬ РЕШЕНИЙ",
-                "Почему риск высокий (SHAP) и какие меры окупаются")
-    lw = 5.4
-    label(s, ML, top - 0.05, lw, "SHAP · СРЕДНИЙ |SHAP| НА ТЕСТЕ", color=TEXT2, name="Подпись SHAP")
-    chh = 2.55
-    cats = [m for m, _ in SHAP]
-    vals = [v for _, v in SHAP]
-    bar_chart(s, ML, top + 0.28, lw, chh, cats, vals, [ORANGE] + [GRAY] * 6, fmt="0.00", vmax=1.0, gap=40,
-              cat_size=12, lbl_size=12, hi=0, inner=(0.5, 0.0, 0.42, 1.0), name="График: SHAP")
-    wy = top + 0.28 + chh + 0.15
-    wh = BOTTOM - wy
-    g = group(s, "What-if")
-    card(g, ML, wy, lw, wh)
-    label(g, ML + 0.25, wy + 0.15, lw - 0.5, "WHAT-IF · ТА ЖЕ ИГРА, ДРУГАЯ СТУДИЯ", color=ORANGE)
-    rows = [("Naughty Dog", 0.06, BLUE), ("без студии", 0.16, GRAY), ("FUN Labs", 0.24, ORANGE)]
-    ry = wy + 0.5
-    step = (wh - 0.6) / 3
-    for name, p, col in rows:
-        tbox(g, ML + 0.25, ry, 1.6, step, name, size=14, color=TEXT, anchor="m")
-        bw = (lw - 2.8) * p / 0.24
-        rect(g, ML + 1.9, ry + step / 2 - 0.12, bw, 0.24, fill=col, radius=0.08)
-        tbox(g, ML + 1.95 + bw, ry, 0.8, step, f"{int(round(p * 100))}%", font=F_HEAD, size=14, color=col,
-             anchor="m")
-        ry += step
-    # правая часть
-    rx = ML + lw + 0.35
-    rw = SW - ML - rx
-    g = group(s, "Формула выгоды")
-    fh = 1.0
-    card(g, rx, top, rw, fh, dark=True)
-    tbox(g, rx + 0.3, top + 0.08, rw - 0.6, fh - 0.16,
-         [[("выгода = (p до − p после) × выручка под риском", dict(font=F_HEAD, color=WHITE, size=15))],
-          [("в план — до 3 мер, у которых выгода больше стоимости", dict(color=TEXT2_D))]],
-         size=14, anchor="m", ls=1.05)
-    ty = top + fh + 0.2
-    hdr = dict(font=F_HEAD, size=13, color=WHITE)
-    rows = [["Мера", "Эффект", "Цена", "Решает"],
-            ["Расширить контент", "what-if", nb("180 k$"), "менеджер"],
-            ["Мультиплеер / платформа", "what-if", nb("120–250 k$"), "менеджер"],
-            ["Перенос релиза 3 мес.", "−25%", nb("300 k$"), "менеджер"],
-            ["Расширенное QA", "−15%", nb("60 k$"), "менеджер"],
-            ["Плейтест / превью", "−10% / −5%", nb("25 / 15 k$"), "сразу, авто"]]
-    widths = [2.6, 1.3, 1.25, rw - 5.15]
-    rh = 0.4
-    tail = 0.5
-    rh = min(0.48, (BOTTOM - ty - tail - 0.1 - 0.42) / 5)
-    heights = [0.42] + [rh] * 5
-    styles = [hdr] + [dict(size=13, color=TEXT)] * 4 + [dict(size=13, color=BLUE, font=F_HEAD)]
-    fills = ["172033", CARD, ROW_ALT, CARD, ROW_ALT, HL_BLUE]
-    table(s, rx, ty, widths, heights, rows, fills=fills, styles=styles, aligns=["l", "l", "r", "l"],
-          name="Каталог мер", mx=0.12)
-    tbox(s, rx, ty + sum(heights) + 0.1, rw, tail,
-         [[("Порог согласования ", dict(color=TEXT2)), (nb("50 k$"), dict(font=F_HEAD, color=ORANGE)),
-           (": дороже — письмо менеджеру, дешевле — запуск сразу", dict(color=TEXT2))]],
-         size=13, ls=1.02, name="Порог согласования")
-    return ("Прогноз сам по себе бизнесу мало что даёт — нужно понять, почему риск высокий. Для этого SHAP: "
-            "главный фактор — история студии, за ним год релиза и опыт студии, возраст платформы — 0,24. Это видно "
-            "вживую: та же игра с Naughty Dog получает риск 6%, без студии — 16%, со слабой студией FUN Labs — 24%. "
-            "Дальше модуль решений: каждая мера оценивается в деньгах, выгода — это снижение вероятности провала, "
-            "умноженное на выручку под риском. В план попадают до трёх окупающихся мер, а всё дороже 50 тысяч "
-            "долларов идёт на согласование менеджеру.")
+# ============================================================================= 6. Система
+def s6(s):
+    header(s, "Глава 6 · Система")
+    title(s, ["От новой игры до задачи команде —\v", accent("без ручной работы")], h=1.3)
 
+    steps = ["Новая игра", "Прогноз и причины", "AI-агент предлагает меры", "Менеджер: одобрить / отклонить",
+             "Задача команде"]
+    n = len(steps)
+    gap = 0.3
+    sw = (CW - gap * (n - 1)) / n
+    y = 2.85
+    for i, t in enumerate(steps):
+        x = L + i * (sw + gap)
+        hl = i in (2, 3)
+        rect(s, x, y, sw, 0.08, TERRA if hl else NAVY, name=f"Шаг {i + 1}: полоса")
+        text(s, x, y + 0.22, sw, 0.95, str(i + 1), font=SERIF, size=54, bold=True,
+             color=TERRA if hl else NAVY, ls=0.9, name=f"Шаг {i + 1}: номер")
+        text(s, x, y + 1.25, sw, 1.0, t, size=20, bold=True, color=NAVY, ls=1.05, name=f"Шаг {i + 1}: текст")
+        if i < n - 1:
+            ax = x + sw - 0.62
+            line(s, ax, y + 0.72, ax + 0.5, y + 0.72, TERRA, 2.0, arrow=True, name=f"Стрелка {i + 1}")
 
-# ============================================================================= 6. Внедрение
-def s6(s, n):
-    top = frame(s, n, "6 · ВНЕДРЕНИЕ · DEPLOYMENT",
-                "End-to-end: от новой игры до задачи команде")
-    steps = [("Данные", "SQLite · RPA ежедневно"), ("ML", "LightGBM · порог 0.16"), ("Прогноз", "риск провала"),
-             ("SHAP", "причины риска"), ("AI-агент", "7 tools · RAG · локальная LLM"),
-             ("n8n", "Approve / Reject · Google Sheets"), ("Действие", "задача команде")]
-    k = len(steps)
-    ag = 0.26
-    bw = (CW - (k - 1) * ag) / k
-    bh = 1.05
-    y = top
-    g = group(s, "Схема end-to-end")
-    for i, (hd, sub) in enumerate(steps):
-        x = ML + i * (bw + ag)
-        if hd == "AI-агент":
-            _flow(g, x, y, bw, bh, hd, sub, fill=HL_ORANGE, line=HL_ORANGE, hcol=ORANGE)
-        elif hd == "Действие":
-            _flow(g, x, y, bw, bh, hd, sub, fill="172033", line="172033", hcol=WHITE, scol=TEXT2_D)
-        elif hd == "n8n":
-            _flow(g, x, y, bw, bh, hd, sub, fill=HL_BLUE, line=HL_BLUE, hcol=BLUE)
-        else:
-            _flow(g, x, y, bw, bh, hd, sub)
-        if i < k - 1:
-            arrow(g, x + bw + 0.03, y + bh / 2, x + bw + ag - 0.03, y + bh / 2, GRAY, 1.5)
-    # скриншот
-    py = y + bh + 0.28
-    ih = BOTTOM - py
-    iw = ih * 1440 / 1700
-    picture(s, IMG / "3_prediction.png", ML, py, h=ih, name="Скриншот: прогноз")
-    # карточки справа
-    cx = ML + iw + 0.3
-    cwid = SW - ML - cx
-    items = [
-        ("ВЕБ-ПРИЛОЖЕНИЕ", "Streamlit RU / RO / EN + FastAPI: прогноз новой игры, SHAP, меры в деньгах, what-if"),
-        ("ЧЕЛОВЕК В КОНТУРЕ · n8n",
-         "> " + nb("50 k$") + " → письмо менеджеру Approve / Reject; дешевле — сразу; журнал в Google Sheets"),
-        ("RPA · 08:00", "CSV новых игр → проверка строк → БД → прогноз → письмо о рискованных"),
-        ("MLOPS", "Docker Compose · MLflow (102 запуска) · мониторинг дрейфа (PSI) · 16 тестов + GitHub Actions"),
-    ]
-    gap = 0.16
-    ch = (ih - gap * (len(items) - 1)) / len(items)
-    for i, (hd, txt) in enumerate(items):
-        yy = py + i * (ch + gap)
-        g = group(s, f"Карточка: {hd}")
-        card(g, cx, yy, cwid, ch)
-        label(g, cx + 0.25, yy + 0.1, cwid - 0.5, hd, color=ORANGE)
-        tbox(g, cx + 0.25, yy + 0.42, cwid - 0.5, ch - 0.48, txt, size=13, color=TEXT, ls=1.02)
-    return ("Теперь как это устроено как система. Данные лежат в SQLite и каждый день в 8 утра пополняются через RPA; "
-            "модель считает риск, SHAP объясняет причины. Дальше AI-агент — локальная LLM с семью инструментами и "
-            "базой знаний — собирает план мер, а все цифры берёт из инструментов. n8n записывает план в Google "
-            "Sheets, дешёвые меры запускает сразу, а по дорогим отправляет менеджеру письмо с кнопками Approve и "
-            "Reject. Пользователь работает в веб-приложении на трёх языках, всё запускается в Docker, эксперименты — "
-            "в MLflow, дрейф данных отслеживается, код покрыт тестами.")
+    line(s, L, 5.4, R, 5.4, NAVY, 1.0, name="Линейка")
+    text(s, L, 5.6, CW, 0.45, "Веб-приложение RU / RO / EN · ежедневная загрузка данных · письмо и журнал через n8n",
+         size=20, bold=True, color=NAVY, name="Возможности")
+    text(s, L, 6.2, CW, 0.4, "MLflow · Docker · мониторинг дрейфа · 16 тестов", size=18, color=GRAY,
+         name="Инфраструктура")
+
+    notes(s, """
+Вся цепочка работает без ручной работы: новая игра попадает в базу, модель даёт прогноз и причины, а AI-агент
+предлагает меры. Агент — не чат-бот: у него 7 инструментов, база знаний с поиском по документам (RAG) и
+локальная языковая модель, он сам анализирует игру и рекомендует меры. Дальше подключается n8n: если мера
+дороже 50 тысяч долларов, менеджер получает письмо с кнопками Approve и Reject, дешёвые меры запускаются
+сразу, а всё записывается в журнал в Google Sheets. Каждый день в 08:00 робот RPA берёт CSV с новыми играми,
+проверяет его, кладёт в базу, строит прогноз и присылает письмо о рискованных играх. Сервис работает на
+FastAPI с 13 методами, а в MLflow записано 102 запуска.
+""")
 
 
 # ============================================================================= 7. Итог
-def s7(s, n):
-    top = frame(s, n, "7 · ИТОГ ДЛЯ БИЗНЕСА И ВЫВОДЫ",
-                "Прогноз → объяснение → решение → действие")
-    lw = 5.2
-    g = group(s, "Что получает бизнес")
-    bh = 3.05
-    card(g, ML, top, lw, bh, dark=True)
-    label(g, ML + 0.3, top + 0.2, lw - 0.6, "ЧТО ПОЛУЧАЕТ БИЗНЕС", color=ORANGE_D)
-    tbox(g, ML + 0.3, top + 0.6, lw - 0.6, bh - 0.7,
-         [{"runs": [("Список рискованных игр до релиза: ", dict(font=F_HEAD, color=WHITE)),
-                    ("68% провалов, вдвое лучше baseline", dict(color=TEXT2_D))], "sa": 6},
-          {"runs": [("Причины по каждой игре ", dict(font=F_HEAD, color=WHITE)),
-                    ("(SHAP) и what-if", dict(color=TEXT2_D))], "sa": 6},
-          {"runs": [("План мер в деньгах: ", dict(font=F_HEAD, color=WHITE)),
-                    ("только окупающиеся, дорогие — с согласия менеджера", dict(color=TEXT2_D))], "sa": 6},
-          {"runs": [("Автоматизация: ", dict(font=F_HEAD, color=WHITE)),
-                    ("новые игры и прогнозы приходят сами каждый день", dict(color=TEXT2_D))]}],
-         size=14, ls=1.05)
-    ly = top + bh + 0.2
-    tbox(s, ML, ly, lw, 0.95,
-         [[("Ограничения: ", dict(font=F_HEAD, color=TEXT)),
-           ("данные до 2016, нет месяца релиза, эффекты процессных мер — допущения. ", dict(color=TEXT2)),
-           ("Развитие: ", dict(font=F_HEAD, color=TEXT)),
-           ("срез рынка 2026 (справа) как признаки, переобучение по дрейфу.", dict(color=TEXT2))]],
-         size=13, ls=1.05, name="Ограничения")
-    tbox(s, ML, BOTTOM - 0.62, lw, 0.62, "Спасибо! Вопросы?", font=F_HEAD, size=30, color=ORANGE, anchor="b",
-         name="Спасибо")
-    # таблица требований
-    rx = ML + lw + 0.35
-    rw = SW - ML - rx
-    rows = [["Требование курса", "Реализация", "✓"],
-            ["DB / API", "SQLite, FastAPI (13 методов)"],
-            ["EDA + preprocessing", "23 проверки, 32 признака без утечки"],
-            ["≥ 2 модели + оценка", "11 моделей, ансамбли, AutoML"],
-            ["Прогноз на новых данных", "форма «Новая игра», RPA-файл 2017"],
-            ["Веб-приложение", "Streamlit RU / RO / EN"],
-            ["SHAP", "глобально и для каждой игры"],
-            ["AI-агент ≥ 2 tools", "7 tools, RAG, локальная LLM"],
-            ["RPA / n8n + HITL", "Approve / Reject, RPA ежедневно"],
-            ["Бонус", "MLflow, Docker, мониторинг дрейфа"]]
-    rows = [rows[0]] + [r + ["✓"] for r in rows[1:]]
-    widths = [2.45, rw - 2.45 - 0.4, 0.4]
-    hh = 0.33
-    rh = 0.27
-    heights = [hh] + [rh] * (len(rows) - 1)
-    styles = [dict(font=F_HEAD, size=12, color=WHITE)] + [dict(size=12, color=TEXT)] * (len(rows) - 1)
-    fills = ["172033"] + [CARD if i % 2 == 0 else ROW_ALT for i in range(len(rows) - 1)]
-    gf = table(s, rx, top, widths, heights, rows, fills=fills, styles=styles, aligns=["l", "l", "c"],
-               name="Требования курса", mx=0.12, my=0.02)
-    tbl = gf.table
-    for i in range(1, len(rows)):
-        c0 = tbl.cell(i, 0).text_frame.paragraphs[0].runs[0].font
-        c0.name = F_HEAD
-        f = tbl.cell(i, 2).text_frame.paragraphs[0].runs[0].font
-        f.name = F_HEAD
-        f.color.rgb = B.RGBColor.from_string(ORANGE)
-    # срез рынка Steam 15.12.2026 (market/steam_snapshot.py → reports/market_snapshot_2026-12-15.md)
-    ty = top + hh + rh * (len(rows) - 1) + 0.15
-    th = BOTTOM - ty
-    g = group(s, "Карточка: рынок сейчас")
-    card(g, rx, ty, rw, th, fill=HL_BLUE, line=HL_BLUE)
-    label(g, rx + 0.25, ty + 0.1, rw - 0.5, "РЫНОК СЕЙЧАС: СРЕЗ STEAM, 15.12.2026 · ТОП-100", color=BLUE, size=12)
-    tbox(g, rx + 0.25, ty + 0.4, rw - 0.5, th - 0.45,
-         [{"runs": [("73% топа ", dict(font=F_HEAD, color=TEXT)),
-                    ("— игры 2021 г. и старше, в основном онлайн-сервисы", dict(color=TEXT2))], "sa": 1},
-          {"runs": [("61,5% игроков ", dict(font=F_HEAD, color=TEXT)),
-                    ("— во free-to-play; лидеры — мультиплеер, кооп, выживание",
-                     dict(color=TEXT2))], "sa": 1},
-          {"runs": [("Медиана Metacritic у хитов 85, ", dict(font=F_HEAD, color=TEXT)),
-                    ("ниже 60 — ни одной", dict(color=TEXT2))], "sa": 3},
-          {"runs": [("Как подключить: ", dict(font=F_HEAD, color=TEXT)),
-                    ("market/steam_snapshot.py по расписанию в n8n → признаки хайпа → переобучение",
-                     dict(color=TEXT2))], "sa": 3},
-          {"runs": [("Честно: ", dict(font=F_HEAD, color=BLUE)),
-                    ("это популярность у игроков на PC, а не оценки критиков. В модель пока не входит",
-                     dict(color=BLUE))]}],
-         size=12, ls=1.0, name="Рынок сейчас")
-    return ("Итог для бизнеса: издатель ещё до релиза получает список рискованных игр — система находит 68% провалов "
-            "и вдвое лучше базовой линии. По каждой игре видны причины и what-if, а план мер посчитан в деньгах, "
-            "причём дорогие меры утверждает человек. Новые игры и прогнозы приходят автоматически каждый день. Справа "
-            "— соответствие требованиям курса: база и API, EDA, несколько моделей, SHAP, агент, n8n с человеком в "
-            "контуре и бонусные MLflow, Docker и мониторинг.\n\n"
-            "В голубом блоке — реальный срез рынка на 15 декабря 2026 года: топ-100 Steam по активности за две недели, "
-            "данные SteamSpy и Steam Store, скрипт market/steam_snapshot.py. 73% топа — игры 2021 года и старше, "
-            "в основном онлайн-сервисы, а 61,5% одновременных игроков — во free-to-play, так что новинка конкурирует "
-            "со старыми live-service играми за время игрока. Срез согласуется с нашими выводами: экшен перенасыщен — "
-            "жанр Action у 79 из 100 топ-игр; среди 18 новинок 2024–2026 шесть — сиквелы и спин-оффы; RPG и "
-            "action-RPG сильны, как и в наших данных, где у RPG один из самых низких процентов провалов (15,7%). "
-            "Медиана Metacritic у хитов — 85, ниже 60 нет ни одной: хиты у игроков — это и хорошие оценки критиков, "
-            "поэтому ошибка дорогая. Ограничения честно: это ошибка выжившего — в топе только успешные игры, только "
-            "Steam и PC, а дата у части игр — выход 1.0 после раннего доступа, поэтому в модель срез пока не входит; "
-            "подключить его можно через n8n по расписанию → признаки хайпа → переобучение.\n\n"
-            "Свежие примеры, что хайп и бюджет не спасают: Redfall (2023, Arkane / Bethesda) — 56 на Metacritic, "
-            "The Lord of the Rings: Gollum (2023, лицензия) — 33, Skull and Bones (2024, Ubisoft) — 59, "
-            "MindsEye (2025) — 39 на PC; а недорогая Balatro (2024, один разработчик) — 90. "
-            "Ограничения я честно назвал — данные до 2016 года и допущения по мерам. Спасибо, готов ответить на вопросы!")
+def s7(s):
+    header(s, "Итог")
+    title(s, ["Риск виден заранее, ", accent("решения — в деньгах")])
+
+    lw = 4.6
+    line(s, L, 2.15, L + lw, 2.15, RULE, 1.0, name="Линейка 68%")
+    big(s, L - 0.05, 2.2, lw, 1.6, "68%", TERRA, size=110, name="68%")
+    text(s, L, 3.95, lw, 0.85, "провалов издатель видит за полгода до релиза", font=SERIF, size=22,
+         bold=True, color=NAVY, ls=1.05, name="Подпись 68%")
+
+    cx = 6.0
+    cw = R - cx
+    pts = ["Причины для каждой игры и сценарии «что будет, если…»",
+           "План мер: только окупающиеся, дорогие утверждает человек"]
+    for i, t in enumerate(pts):
+        yy = 2.15 + i * 1.3
+        line(s, cx, yy, R, yy, RULE, 1.0, name=f"Пункт {i + 1}: линейка")
+        text(s, cx, yy + 0.15, 0.6, 0.8, str(i + 1), font=SERIF, size=40, bold=True, color=TERRA, ls=0.9,
+             name=f"Пункт {i + 1}: номер")
+        text(s, cx + 0.75, yy + 0.2, cw - 0.75, 0.9, t, font=SERIF, size=22, bold=True, color=NAVY, ls=1.05,
+             name=f"Пункт {i + 1}: текст")
+    text(s, cx, 4.85, cw, 0.4, [[("Требования курса: ", dict(bold=True, color=TERRA)),
+                                 ("9 из 9 ✓", dict(bold=True))]], size=20, color=NAVY, name="Требования курса")
+
+    line(s, L, 5.55, R, 5.55, NAVY, 1.5, name="Линейка подвала")
+    text(s, L, 5.78, 6.4, 0.95, [["Рынок, декабрь 2026: ", ("73%", dict(bold=True, color=NAVY)),
+                                  " топ-100 Steam — старые игры, новинке пробиться трудно"]], size=18,
+         color=GRAY, ls=1.05, name="Рынок")
+    text(s, R - 5.6, 5.68, 5.6, 0.62, "Спасибо! Вопросы?", font=SERIF, size=36, bold=True, italic=True,
+         color=NAVY, align="r", name="Спасибо")
+    text(s, R - 5.6, 6.35, 5.6, 0.34, SIGN, size=16, color=GRAY, align="r", name="Подпись автора")
+
+    notes(s, """
+Итог такой: издатель видит 68% провалов за полгода до релиза, понимает причины и получает план мер, который
+окупается. Все 9 требований курса выполнены: база данных и API, разведочный анализ, больше двух моделей,
+прогноз на новых данных, веб-приложение, SHAP, агент с двумя и более инструментами, n8n с человеком в контуре
+и бонус — MLflow, Docker и мониторинг. Срез Steam на декабрь 2026 показывает, что 73% топ-100 — старые игры,
+61,5% игроков проводят время в бесплатных играх, а медиана Metacritic у хитов — 85; но это популярность у
+игроков на PC, а не оценки критиков, и в модель она пока не входит. Ограничения я вижу три: данные только до
+2016 года, нет месяца релиза, а эффекты мер — это допущения. Спасибо за внимание, готов ответить на вопросы.
+""")
 
 
-SLIDES = [s1, s2, s3, s4, s5, s6, s7]
+# ----------------------------------------------------------------------------- сборка
+def core_props(prs):
+    cp = prs.core_properties
+    now = dt.datetime.now().replace(microsecond=0)
+    cp.author = AUTHOR
+    cp.last_modified_by = AUTHOR
+    cp.title = "Negative Review Guard — защита (7 слайдов)"
+    cp.subject = "Прогноз провала игры у критиков до релиза и выбор окупающихся мер"
+    cp.keywords = "машинное обучение; LightGBM; SHAP; AI-агент; n8n"
+    cp.language = "ru-RU"
+    cp.revision = 1
+    cp.created = now
+    cp.modified = now
 
 
 def main():
     prs = Presentation()
-    old_w = prs.slide_width
-    prs.slide_width, prs.slide_height = Emu(12192000), Emu(6858000)
-    setup_theme(prs)
-    scale_masters(prs, 12192000 / old_w)
-    layout = prs.slide_layouts[5]
-    for i, fn in enumerate(SLIDES, 1):
-        B.CUR["slide"] = i
-        s = prs.slides.add_slide(layout)
-        s.notes_slide.notes_text_frame.text = fn(s, i)
+    prs.slide_width = Inches(SW)
+    prs.slide_height = Inches(SH)
+    blank = prs.slide_layouts[6]
+    for fn in (s1, s2, s3, s4, s5, s6, s7):
+        s = prs.slides.add_slide(blank)
+        bg(s)
+        fn(s)
     core_props(prs)
-    prs.core_properties.title = "Negative Review Guard — защита (7 слайдов)"
     prs.save(OUT)
-    print(f"Сохранено: {OUT} — слайдов: {len(prs.slides)}")
-    if B.WARN:
-        print("Предупреждения о вместимости текста:")
-        for w in B.WARN:
-            print("  -", w)
-    else:
-        print("Проверка вместимости текста: без замечаний")
+    print(OUT)
 
 
 if __name__ == "__main__":
