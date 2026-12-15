@@ -1,0 +1,2730 @@
+[
+ {
+  "appid": "578080",
+  "name": "PUBG: BATTLEGROUNDS",
+  "ccu": 857456,
+  "positive": 1659130,
+  "negative": 1081209,
+  "price": "0",
+  "owners": "100,000,000 .. 200,000,000",
+  "tags": [
+   "Survival",
+   "Shooter",
+   "Battle Royale",
+   "Multiplayer",
+   "FPS",
+   "PvP",
+   "Third-Person Shooter",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "release": "Dec 21, 2017",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1172470",
+  "name": "Apex Legends",
+  "ccu": 195170,
+  "positive": 736718,
+  "negative": 348272,
+  "price": "0",
+  "owners": "100,000,000 .. 200,000,000",
+  "tags": [
+   "Free to Play",
+   "Multiplayer",
+   "Battle Royale",
+   "FPS",
+   "Shooter",
+   "First-Person",
+   "PvP",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Free To Play"
+  ],
+  "release": "Nov 4, 2020",
+  "metacritic": 88,
+  "is_free": true
+ },
+ {
+  "appid": "1623730",
+  "name": "Palworld",
+  "ccu": 49285,
+  "positive": 409811,
+  "negative": 22661,
+  "price": "2099",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Open World",
+   "Survival",
+   "Creature Collector",
+   "Multiplayer",
+   "Open World Survival Craft",
+   "Crafting",
+   "Online Co-Op",
+   "Indie"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "release": "Jul 9, 2026",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "2767030",
+  "name": "Marvel Rivals",
+  "ccu": 79322,
+  "positive": 323307,
+  "negative": 108706,
+  "price": "0",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Free to Play",
+   "Multiplayer",
+   "Hero Shooter",
+   "Third-Person Shooter",
+   "Superhero",
+   "Sexual Content",
+   "PvP",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Massively Multiplayer",
+   "Racing",
+   "RPG",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Dec 5, 2024",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "2358720",
+  "name": "Black Myth: Wukong",
+  "ccu": 13660,
+  "positive": 854346,
+  "negative": 32239,
+  "price": "5999",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Mythology",
+   "Action RPG",
+   "Action",
+   "Souls-like",
+   "RPG",
+   "Combat",
+   "Story Rich",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "release": "Aug 19, 2024",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "252490",
+  "name": "Rust",
+  "ccu": 108122,
+  "positive": 1034235,
+  "negative": 155013,
+  "price": "1999",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Survival",
+   "Crafting",
+   "Multiplayer",
+   "Open World",
+   "Open World Survival Craft",
+   "Building",
+   "PvP",
+   "Sandbox"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "release": "Feb 8, 2018",
+  "metacritic": 69,
+  "is_free": false
+ },
+ {
+  "appid": "230410",
+  "name": "Warframe",
+  "ccu": 93799,
+  "positive": 603077,
+  "negative": 83441,
+  "price": "0",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Free to Play",
+   "Looter Shooter",
+   "Action RPG",
+   "Third-Person Shooter",
+   "Action",
+   "RPG",
+   "Third Person",
+   "Massively Multiplayer"
+  ],
+  "genres": [
+   "Action",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Mar 25, 2013",
+  "metacritic": 69,
+  "is_free": true
+ },
+ {
+  "appid": "304930",
+  "name": "Unturned",
+  "ccu": 18905,
+  "positive": 515008,
+  "negative": 50888,
+  "price": "0",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Free to Play",
+   "Survival",
+   "Zombies",
+   "Multiplayer",
+   "Open World",
+   "Co-op",
+   "Sandbox",
+   "Crafting"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Free To Play"
+  ],
+  "release": "Jul 7, 2017",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1599340",
+  "name": "Lost Ark",
+  "ccu": 4359,
+  "positive": 142898,
+  "negative": 60310,
+  "price": "0",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "MMORPG",
+   "Free to Play",
+   "Action RPG",
+   "Multiplayer",
+   "Hack and Slash",
+   "Character Customization",
+   "RPG",
+   "Massively Multiplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Feb 11, 2022",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "236390",
+  "name": "War Thunder",
+  "ccu": 67563,
+  "positive": 579443,
+  "negative": 233761,
+  "price": "0",
+  "owners": "50,000,000 .. 100,000,000",
+  "tags": [
+   "Free to Play",
+   "Vehicular Combat",
+   "Action",
+   "Simulation",
+   "Combat",
+   "Flight",
+   "VR",
+   "World War II"
+  ],
+  "genres": [
+   "Action",
+   "Massively Multiplayer",
+   "Simulation",
+   "Free To Play"
+  ],
+  "release": "Aug 15, 2013",
+  "metacritic": 81,
+  "is_free": true
+ },
+ {
+  "appid": "2246340",
+  "name": "Monster Hunter Wilds",
+  "ccu": 35466,
+  "positive": 110990,
+  "negative": 95335,
+  "price": "2999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Hunting",
+   "Action",
+   "Multiplayer",
+   "Online Co-Op",
+   "Co-op",
+   "Character Customization",
+   "Open World",
+   "Dragons"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "release": "Feb 27, 2025",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "553850",
+  "name": "HELLDIVERS 2",
+  "ccu": 37430,
+  "positive": 638089,
+  "negative": 224262,
+  "price": "3999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Online Co-Op",
+   "PvE",
+   "Third-Person Shooter",
+   "Multiplayer",
+   "Shooter",
+   "Action",
+   "Co-op",
+   "Sci-fi"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Feb 8, 2024",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "4115450",
+  "name": "Phantom Blade Zero",
+  "ccu": 61133,
+  "positive": 153324,
+  "negative": 6662,
+  "price": "5999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Action RPG",
+   "Wuxia",
+   "Martial Arts",
+   "Action",
+   "Hack and Slash",
+   "Singleplayer",
+   "Souls-like",
+   "Dark Fantasy"
+  ],
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "release": "Oct 28, 2026",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "552990",
+  "name": "World of Warships",
+  "ccu": 13676,
+  "positive": 125217,
+  "negative": 37489,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Naval Combat",
+   "Naval",
+   "World War II",
+   "Massively Multiplayer",
+   "Turn-Based Combat",
+   "Historical",
+   "Realistic",
+   "Military"
+  ],
+  "genres": [
+   "Action",
+   "Casual",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Sports",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Nov 15, 2017",
+  "metacritic": 81,
+  "is_free": true
+ },
+ {
+  "appid": "1245620",
+  "name": "ELDEN RING",
+  "ccu": 24352,
+  "positive": 786394,
+  "negative": 57078,
+  "price": "5999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Souls-like",
+   "Open World",
+   "Dark Fantasy",
+   "RPG",
+   "Difficult",
+   "Action RPG",
+   "Multiplayer",
+   "Third Person"
+  ],
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "release": "Feb 24, 2022",
+  "metacritic": 94,
+  "is_free": false
+ },
+ {
+  "appid": "291550",
+  "name": "Brawlhalla",
+  "ccu": 13039,
+  "positive": 331905,
+  "negative": 86290,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Free to Play",
+   "Multiplayer",
+   "Fighting",
+   "2D Fighter",
+   "2D Platformer",
+   "Casual",
+   "Local Multiplayer",
+   "Platformer"
+  ],
+  "genres": [
+   "Action",
+   "Indie",
+   "Free To Play"
+  ],
+  "release": "Oct 17, 2017",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "431960",
+  "name": "Wallpaper Engine",
+  "ccu": 105239,
+  "positive": 938190,
+  "negative": 23723,
+  "price": "499",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Utilities",
+   "Anime",
+   "Software",
+   "Design & Illustration",
+   "Animation & Modeling",
+   "First-Person",
+   "Indie",
+   "Cute"
+  ],
+  "genres": [
+   "Casual",
+   "Indie",
+   "Animation & Modeling",
+   "Design & Illustration",
+   "Photo Editing",
+   "Utilities"
+  ],
+  "release": "Nov 16, 2018",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "359550",
+  "name": "Tom Clancy's Rainbow Six Siege",
+  "ccu": 81592,
+  "positive": 1296115,
+  "negative": 284585,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "FPS",
+   "PvP",
+   "Multiplayer",
+   "Shooter",
+   "Tactical",
+   "e-sports",
+   "Competitive",
+   "Online Co-Op"
+  ],
+  "genres": [
+   "Action",
+   "Free To Play"
+  ],
+  "release": "Dec 1, 2015",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1086940",
+  "name": "Baldur's Gate 3",
+  "ccu": 39715,
+  "positive": 747118,
+  "negative": 24402,
+  "price": "5999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "RPG",
+   "Character Customization",
+   "Choices Matter",
+   "Turn-Based Combat",
+   "Story Rich",
+   "Sexual Content",
+   "CRPG",
+   "Fantasy"
+  ],
+  "genres": [
+   "Adventure",
+   "RPG",
+   "Strategy"
+  ],
+  "release": "Aug 3, 2023",
+  "metacritic": 96,
+  "is_free": false
+ },
+ {
+  "appid": "1085660",
+  "name": "Destiny 2",
+  "ccu": 19690,
+  "positive": 524380,
+  "negative": 141310,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Free to Play",
+   "Open World",
+   "Looter Shooter",
+   "Multiplayer",
+   "MMORPG",
+   "FPS",
+   "Co-op",
+   "PvE"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Free To Play"
+  ],
+  "release": "Oct 1, 2019",
+  "metacritic": 83,
+  "is_free": true
+ },
+ {
+  "appid": "1091500",
+  "name": "Cyberpunk 2077",
+  "ccu": 57836,
+  "positive": 807998,
+  "negative": 111836,
+  "price": "5999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Cyberpunk",
+   "Open World",
+   "Nudity",
+   "RPG",
+   "Singleplayer",
+   "Story Rich",
+   "FPS",
+   "Sci-fi"
+  ],
+  "genres": [
+   "RPG"
+  ],
+  "release": "Dec 9, 2020",
+  "metacritic": 86,
+  "is_free": false
+ },
+ {
+  "appid": "1449850",
+  "name": "Yu-Gi-Oh! Master Duel",
+  "ccu": 19798,
+  "positive": 73884,
+  "negative": 30313,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Card Game",
+   "Free to Play",
+   "Trading Card Game",
+   "Strategy",
+   "Multiplayer",
+   "PvP",
+   "Anime",
+   "Card Battler"
+  ],
+  "genres": [
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Jan 18, 2022",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "413150",
+  "name": "Stardew Valley",
+  "ccu": 61891,
+  "positive": 897381,
+  "negative": 13359,
+  "price": "1499",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Farming Sim",
+   "Pixel Graphics",
+   "Multiplayer",
+   "Life Sim",
+   "Relaxing",
+   "RPG",
+   "Simulation",
+   "Agriculture"
+  ],
+  "genres": [
+   "Indie",
+   "RPG",
+   "Simulation"
+  ],
+  "release": "Feb 26, 2016",
+  "metacritic": 89,
+  "is_free": false
+ },
+ {
+  "appid": "945360",
+  "name": "Among Us",
+  "ccu": 6898,
+  "positive": 615532,
+  "negative": 50962,
+  "price": "499",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Multiplayer",
+   "Social Deduction",
+   "Online Co-Op",
+   "Space",
+   "Survival",
+   "2D",
+   "Funny",
+   "Party Game"
+  ],
+  "genres": [
+   "Casual"
+  ],
+  "release": "Nov 16, 2018",
+  "metacritic": 85,
+  "is_free": false
+ },
+ {
+  "appid": "238960",
+  "name": "Path of Exile",
+  "ccu": 8532,
+  "positive": 224410,
+  "negative": 27580,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Free to Play",
+   "Action RPG",
+   "Dark Fantasy",
+   "Hack and Slash",
+   "Loot",
+   "MMORPG",
+   "Multiplayer",
+   "Dungeon Crawler"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Oct 23, 2013",
+  "metacritic": 86,
+  "is_free": true
+ },
+ {
+  "appid": "2694490",
+  "name": "Path of Exile 2",
+  "ccu": 589863,
+  "positive": 184446,
+  "negative": 57316,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Action RPG",
+   "Hack and Slash",
+   "RPG",
+   "Loot",
+   "Isometric",
+   "MMORPG",
+   "Souls-like",
+   "Dark Fantasy"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Dec 11, 2026",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "242760",
+  "name": "The Forest",
+  "ccu": 3598,
+  "positive": 560961,
+  "negative": 25993,
+  "price": "1999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Open World Survival Craft",
+   "Survival",
+   "Horror",
+   "Open World",
+   "Crafting",
+   "Adventure",
+   "Building",
+   "Survival Horror"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "release": "Apr 30, 2018",
+  "metacritic": 83,
+  "is_free": false
+ },
+ {
+  "appid": "892970",
+  "name": "Valheim",
+  "ccu": 33346,
+  "positive": 472963,
+  "negative": 31192,
+  "price": "2999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Open World Survival Craft",
+   "Survival",
+   "Online Co-Op",
+   "Open World",
+   "Multiplayer",
+   "Building",
+   "Crafting",
+   "Base-Building"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "release": "Sep 9, 2026",
+  "metacritic": 89,
+  "is_free": false
+ },
+ {
+  "appid": "10",
+  "name": "Counter-Strike",
+  "ccu": 13053,
+  "positive": 166242,
+  "negative": 5190,
+  "price": "999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Action",
+   "FPS",
+   "Multiplayer",
+   "Shooter",
+   "Classic",
+   "Team-Based",
+   "First-Person",
+   "Competitive"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Nov 1, 2000",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "292030",
+  "name": "The Witcher 3: Wild Hunt — Remastered",
+  "ccu": 28940,
+  "positive": 828993,
+  "negative": 30507,
+  "price": "4999",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Open World",
+   "RPG",
+   "Story Rich",
+   "Atmospheric",
+   "Fantasy",
+   "Adventure",
+   "Singleplayer",
+   "Nudity"
+  ],
+  "genres": [
+   "RPG"
+  ],
+  "release": "May 18, 2015",
+  "metacritic": 93,
+  "is_free": false
+ },
+ {
+  "appid": "899770",
+  "name": "Last Epoch",
+  "ccu": 841,
+  "positive": 82141,
+  "negative": 25177,
+  "price": "3499",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Action RPG",
+   "Loot",
+   "Hack and Slash",
+   "RPG",
+   "Isometric",
+   "Multiplayer",
+   "Top-Down",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "release": "Feb 21, 2024",
+  "metacritic": 80,
+  "is_free": false
+ },
+ {
+  "appid": "367520",
+  "name": "Hollow Knight",
+  "ccu": 18359,
+  "positive": 497879,
+  "negative": 15509,
+  "price": "749",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "Metroidvania",
+   "Platformer",
+   "Souls-like",
+   "Difficult",
+   "Great Soundtrack",
+   "2D",
+   "Indie",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "release": "Feb 24, 2017",
+  "metacritic": 87,
+  "is_free": false
+ },
+ {
+  "appid": "438100",
+  "name": "VRChat",
+  "ccu": 54555,
+  "positive": 203850,
+  "negative": 74088,
+  "price": "0",
+  "owners": "20,000,000 .. 50,000,000",
+  "tags": [
+   "VR",
+   "Free to Play",
+   "Multiplayer",
+   "Anime",
+   "Memes",
+   "Funny",
+   "Massively Multiplayer",
+   "First-Person"
+  ],
+  "genres": [
+   "Adventure",
+   "Casual",
+   "Massively Multiplayer",
+   "Simulation",
+   "Sports",
+   "Free To Play",
+   "Early Access"
+  ],
+  "release": "Feb 1, 2017",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1174180",
+  "name": "Red Dead Redemption 2",
+  "ccu": 61263,
+  "positive": 829034,
+  "negative": 64581,
+  "price": "5999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Open World",
+   "Story Rich",
+   "Western",
+   "Multiplayer",
+   "Adventure",
+   "Action",
+   "Realistic",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Dec 5, 2019",
+  "metacritic": 93,
+  "is_free": false
+ },
+ {
+  "appid": "227300",
+  "name": "Euro Truck Simulator 2",
+  "ccu": 40176,
+  "positive": 753417,
+  "negative": 20193,
+  "price": "1999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Driving",
+   "Transportation",
+   "Simulation",
+   "Open World",
+   "Automobile Sim",
+   "Realistic",
+   "Moddable",
+   "Relaxing"
+  ],
+  "genres": [
+   "Indie",
+   "Simulation"
+  ],
+  "release": "Oct 12, 2012",
+  "metacritic": 79,
+  "is_free": false
+ },
+ {
+  "appid": "739630",
+  "name": "Phasmophobia",
+  "ccu": 17421,
+  "positive": 652226,
+  "negative": 37517,
+  "price": "1399",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Horror",
+   "Online Co-Op",
+   "Multiplayer",
+   "Psychological Horror",
+   "Co-op",
+   "VR",
+   "Supernatural",
+   "First-Person"
+  ],
+  "genres": [
+   "Action",
+   "Indie",
+   "Early Access"
+  ],
+  "release": "Sep 18, 2020",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "444090",
+  "name": "Paladins",
+  "ccu": 998,
+  "positive": 293595,
+  "negative": 51594,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Hero Shooter",
+   "Free to Play",
+   "Multiplayer",
+   "FPS",
+   "Shooter",
+   "Action",
+   "Team-Based",
+   "First-Person"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "May 8, 2018",
+  "metacritic": 83,
+  "is_free": true
+ },
+ {
+  "appid": "218620",
+  "name": "PAYDAY 2",
+  "ccu": 15561,
+  "positive": 402315,
+  "negative": 45128,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Co-op",
+   "Action",
+   "FPS",
+   "Heist",
+   "Multiplayer",
+   "Looter Shooter",
+   "Online Co-Op",
+   "Stealth"
+  ],
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "release": "Aug 13, 2013",
+  "metacritic": 79,
+  "is_free": false
+ },
+ {
+  "appid": "346110",
+  "name": "ARK: Survival Evolved",
+  "ccu": 16662,
+  "positive": 496015,
+  "negative": 95070,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Open World Survival Craft",
+   "Survival",
+   "Multiplayer",
+   "Open World",
+   "Dinosaurs",
+   "Crafting",
+   "Building",
+   "Adventure"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "release": "Aug 27, 2017",
+  "metacritic": 70,
+  "is_free": false
+ },
+ {
+  "appid": "3164500",
+  "name": "Schedule I",
+  "ccu": 9960,
+  "positive": 290441,
+  "negative": 6505,
+  "price": "1999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Simulation",
+   "Crime",
+   "Co-op",
+   "Management",
+   "Multiplayer",
+   "Open World",
+   "First-Person",
+   "Crafting"
+  ],
+  "genres": [
+   "Action",
+   "Indie",
+   "Simulation",
+   "Strategy",
+   "Early Access"
+  ],
+  "release": "Mar 24, 2025",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "1203220",
+  "name": "NARAKA: BLADEPOINT",
+  "ccu": 51886,
+  "positive": 223306,
+  "negative": 81247,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Battle Royale",
+   "Multiplayer",
+   "Martial Arts",
+   "PvP",
+   "Action",
+   "Character Customization",
+   "Female Protagonist",
+   "Massively Multiplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "release": "Aug 11, 2021",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1966720",
+  "name": "Lethal Company",
+  "ccu": 4806,
+  "positive": 400192,
+  "negative": 12453,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Online Co-Op",
+   "Horror",
+   "First-Person",
+   "Co-op",
+   "Survival Horror",
+   "Funny",
+   "Exploration",
+   "Psychological Horror"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "release": "Oct 23, 2023",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "1222670",
+  "name": "The Sims 4",
+  "ccu": 26956,
+  "positive": 176565,
+  "negative": 27922,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Life Sim",
+   "Free to Play",
+   "Character Customization",
+   "Building",
+   "Simulation",
+   "Romance",
+   "Singleplayer",
+   "Sandbox"
+  ],
+  "genres": [
+   "Adventure",
+   "Casual",
+   "Simulation",
+   "Free To Play"
+  ],
+  "release": "Jun 18, 2020",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "3241660",
+  "name": "R.E.P.O.",
+  "ccu": 25548,
+  "positive": 346214,
+  "negative": 14083,
+  "price": "649",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Horror",
+   "Online Co-Op",
+   "Multiplayer",
+   "Comedy",
+   "Co-op",
+   "Physics",
+   "First-Person",
+   "3D"
+  ],
+  "genres": [
+   "Action",
+   "Early Access"
+  ],
+  "release": "Feb 26, 2025",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "990080",
+  "name": "Hogwarts Legacy",
+  "ccu": 13512,
+  "positive": 252451,
+  "negative": 28692,
+  "price": "5999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Magic",
+   "Open World",
+   "Fantasy",
+   "Singleplayer",
+   "Adventure",
+   "RPG",
+   "Character Customization",
+   "Exploration"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "release": "Feb 10, 2023",
+  "metacritic": 83,
+  "is_free": false
+ },
+ {
+  "appid": "1240440",
+  "name": "Halo Infinite",
+  "ccu": 2014,
+  "positive": 125827,
+  "negative": 55724,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Free to Play",
+   "Multiplayer",
+   "FPS",
+   "Singleplayer",
+   "Shooter",
+   "Action",
+   "First-Person",
+   "Open World"
+  ],
+  "genres": [
+   "Action",
+   "Free To Play"
+  ],
+  "release": "Nov 15, 2021",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "582010",
+  "name": "Monster Hunter: World",
+  "ccu": 20094,
+  "positive": 286225,
+  "negative": 34203,
+  "price": "779",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Co-op",
+   "Multiplayer",
+   "Action",
+   "Open World",
+   "RPG",
+   "Character Customization",
+   "Third Person",
+   "Adventure"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Aug 8, 2018",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "381210",
+  "name": "Dead by Daylight",
+  "ccu": 50754,
+  "positive": 535969,
+  "negative": 146848,
+  "price": "799",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Horror",
+   "Multiplayer",
+   "Survival Horror",
+   "Gore",
+   "Online Co-Op",
+   "Co-op",
+   "Survival",
+   "Team-Based"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Jun 14, 2016",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "322330",
+  "name": "Don't Starve Together",
+  "ccu": 45139,
+  "positive": 364136,
+  "negative": 19470,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Survival",
+   "Open World Survival Craft",
+   "Multiplayer",
+   "Co-op",
+   "Open World",
+   "Adventure",
+   "Crafting",
+   "Online Co-Op"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "release": "Apr 21, 2016",
+  "metacritic": 83,
+  "is_free": false
+ },
+ {
+  "appid": "4262460",
+  "name": "ROB RUN",
+  "ccu": 404560,
+  "positive": 91942,
+  "negative": 92692,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Early Access",
+   "Multiplayer",
+   "Extraction Shooter",
+   "Crime",
+   "Sandbox",
+   "Survival",
+   "Open World",
+   "Looter Shooter"
+  ],
+  "genres": [
+   "Action",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Free To Play",
+   "Early Access"
+  ],
+  "release": "Nov 4, 2026",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "2622380",
+  "name": "ELDEN RING NIGHTREIGN",
+  "ccu": 25099,
+  "positive": 109450,
+  "negative": 21754,
+  "price": "3999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Souls-like",
+   "Online Co-Op",
+   "Multiplayer",
+   "Rogue-like",
+   "Co-op",
+   "Singleplayer",
+   "PvE",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "release": "May 29, 2025",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "1046930",
+  "name": "Dota Underlords",
+  "ccu": 869,
+  "positive": 74815,
+  "negative": 16168,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Free to Play",
+   "Strategy",
+   "Auto Battler",
+   "Casual",
+   "Multiplayer",
+   "Chess",
+   "Tactical",
+   "Turn-Based Tactics"
+  ],
+  "genres": [
+   "Casual",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Jun 20, 2019",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "444200",
+  "name": "World of Tanks Blitz",
+  "ccu": 8976,
+  "positive": 120098,
+  "negative": 34308,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Tanks",
+   "Free to Play",
+   "Shooter",
+   "Action",
+   "FPS",
+   "Massively Multiplayer",
+   "PvP",
+   "Multiplayer"
+  ],
+  "genres": [
+   "Action",
+   "Massively Multiplayer",
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Nov 9, 2016",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "1030300",
+  "name": "Hollow Knight: Silksong",
+  "ccu": 82206,
+  "positive": 368364,
+  "negative": 41088,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Metroidvania",
+   "Difficult",
+   "Indie",
+   "Great Soundtrack",
+   "Souls-like",
+   "2D",
+   "Singleplayer",
+   "Platformer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "release": "Sep 4, 2025",
+  "metacritic": 90,
+  "is_free": false
+ },
+ {
+  "appid": "1665460",
+  "name": "eFootball",
+  "ccu": 17857,
+  "positive": 64121,
+  "negative": 58290,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Football (Soccer)",
+   "Free to Play",
+   "Controller",
+   "Multiplayer",
+   "Sports",
+   "e-sports",
+   "PvP",
+   "Local Multiplayer"
+  ],
+  "genres": [
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "release": "Sep 29, 2021",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "648800",
+  "name": "Raft",
+  "ccu": 6729,
+  "positive": 303860,
+  "negative": 22648,
+  "price": "1999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Survival",
+   "Multiplayer",
+   "Open World Survival Craft",
+   "Co-op",
+   "Crafting",
+   "Open World",
+   "Building",
+   "Base-Building"
+  ],
+  "genres": [
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "release": "Jun 20, 2022",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "386360",
+  "name": "SMITE",
+  "ccu": 1237,
+  "positive": 94319,
+  "negative": 25573,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Free to Play",
+   "MOBA",
+   "Multiplayer",
+   "Action",
+   "Third Person",
+   "Mythology",
+   "Strategy",
+   "MMORPG"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "Sep 8, 2015",
+  "metacritic": 83,
+  "is_free": true
+ },
+ {
+  "appid": "1517290",
+  "name": "Battlefield 2042",
+  "ccu": 1011,
+  "positive": 128629,
+  "negative": 132192,
+  "price": "5999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "FPS",
+   "Multiplayer",
+   "Shooter",
+   "Military",
+   "Singleplayer",
+   "War",
+   "Action",
+   "First-Person"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual"
+  ],
+  "release": "Nov 19, 2021",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "80",
+  "name": "Counter-Strike: Condition Zero",
+  "ccu": 478,
+  "positive": 19680,
+  "negative": 1974,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Action",
+   "FPS",
+   "Shooter",
+   "Multiplayer",
+   "First-Person",
+   "Singleplayer",
+   "Classic",
+   "Tactical"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Mar 1, 2004",
+  "metacritic": 65,
+  "is_free": false
+ },
+ {
+  "appid": "550650",
+  "name": "Black Squad",
+  "ccu": 261,
+  "positive": 61530,
+  "negative": 19644,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Free to Play",
+   "FPS",
+   "Shooter",
+   "Multiplayer",
+   "Action",
+   "Early Access",
+   "First-Person",
+   "Military"
+  ],
+  "genres": [
+   "Action",
+   "Free To Play"
+  ],
+  "release": "Jun 26, 2019",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "477160",
+  "name": "Human Fall Flat",
+  "ccu": 2111,
+  "positive": 167169,
+  "negative": 9544,
+  "price": "1999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Co-op",
+   "Funny",
+   "Puzzle",
+   "Multiplayer",
+   "Physics",
+   "Adventure",
+   "Sandbox",
+   "Puzzle-Platformer"
+  ],
+  "genres": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "release": "Jul 22, 2016",
+  "metacritic": 70,
+  "is_free": false
+ },
+ {
+  "appid": "548430",
+  "name": "Deep Rock Galactic",
+  "ccu": 13157,
+  "positive": 299644,
+  "negative": 8309,
+  "price": "899",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Dwarves",
+   "Co-op",
+   "PvE",
+   "FPS",
+   "Procedural Generation",
+   "Class-Based",
+   "Shooter",
+   "Exploration"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "May 13, 2020",
+  "metacritic": 85,
+  "is_free": false
+ },
+ {
+  "appid": "220",
+  "name": "Half-Life 2",
+  "ccu": 1947,
+  "positive": 201689,
+  "negative": 4731,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "FPS",
+   "Action",
+   "Sci-fi",
+   "Classic",
+   "Singleplayer",
+   "Story Rich",
+   "Shooter",
+   "First-Person"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Nov 16, 2004",
+  "metacritic": 96,
+  "is_free": false
+ },
+ {
+  "appid": "70",
+  "name": "Half-Life",
+  "ccu": 920,
+  "positive": 115205,
+  "negative": 4051,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "FPS",
+   "Classic",
+   "1990's",
+   "Sci-fi",
+   "Singleplayer",
+   "Multiplayer",
+   "Shooter",
+   "Action"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Nov 19, 1998",
+  "metacritic": 96,
+  "is_free": false
+ },
+ {
+  "appid": "1326470",
+  "name": "Sons Of The Forest",
+  "ccu": 6617,
+  "positive": 258291,
+  "negative": 33042,
+  "price": "2999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Survival",
+   "Open World",
+   "Multiplayer",
+   "Co-op",
+   "Survival Horror",
+   "Base-Building",
+   "Horror",
+   "Crafting"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "release": "Feb 22, 2024",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "433850",
+  "name": "Z1 Battle Royale",
+  "ccu": 18,
+  "positive": 112998,
+  "negative": 89161,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Survival",
+   "Massively Multiplayer",
+   "Multiplayer",
+   "Open World",
+   "Battle Royale",
+   "PvP",
+   "FPS",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Free To Play",
+   "Massively Multiplayer"
+  ],
+  "release": "Feb 28, 2018",
+  "metacritic": 70,
+  "is_free": true
+ },
+ {
+  "appid": "250900",
+  "name": "The Binding of Isaac: Rebirth",
+  "ccu": 33230,
+  "positive": 417823,
+  "negative": 15072,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Action Roguelike",
+   "Rogue-like",
+   "Indie",
+   "Replay Value",
+   "Difficult",
+   "Pixel Graphics",
+   "Dungeon Crawler",
+   "Great Soundtrack"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Nov 4, 2014",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "322170",
+  "name": "Geometry Dash",
+  "ccu": 47308,
+  "positive": 579685,
+  "negative": 43229,
+  "price": "499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Difficult",
+   "Music",
+   "Level Editor",
+   "Great Soundtrack",
+   "2D",
+   "Precision Platformer",
+   "Rhythm",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Indie"
+  ],
+  "release": "Dec 22, 2014",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "304050",
+  "name": "Trove",
+  "ccu": 466,
+  "positive": 74040,
+  "negative": 18798,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Free to Play",
+   "MMORPG",
+   "Voxel",
+   "Sandbox",
+   "Open World",
+   "Pixel Graphics",
+   "Procedural Generation",
+   "Fantasy"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Jul 9, 2015",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "239140",
+  "name": "Dying Light",
+  "ccu": 11737,
+  "positive": 361037,
+  "negative": 18072,
+  "price": "249",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Zombies",
+   "Survival Horror",
+   "Horror",
+   "Online Co-Op",
+   "Open World",
+   "Parkour",
+   "First-Person",
+   "Survival"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "release": "Jan 26, 2015",
+  "metacritic": 87,
+  "is_free": false
+ },
+ {
+  "appid": "284160",
+  "name": "BeamNG.drive",
+  "ccu": 23236,
+  "positive": 394795,
+  "negative": 11205,
+  "price": "2499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Simulation",
+   "Driving",
+   "Physics",
+   "Realistic",
+   "Destruction",
+   "Automobile Sim",
+   "Sandbox",
+   "Open World"
+  ],
+  "genres": [
+   "Racing",
+   "Simulation",
+   "Early Access"
+  ],
+  "release": "May 29, 2015",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "261550",
+  "name": "Mount & Blade II: Bannerlord",
+  "ccu": 39984,
+  "positive": 206331,
+  "negative": 28501,
+  "price": "1999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Medieval",
+   "Strategy",
+   "Open World",
+   "RPG",
+   "War",
+   "Multiplayer",
+   "Sandbox",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "release": "Oct 25, 2022",
+  "metacritic": 77,
+  "is_free": false
+ },
+ {
+  "appid": "526870",
+  "name": "Satisfactory",
+  "ccu": 20887,
+  "positive": 234192,
+  "negative": 6342,
+  "price": "2799",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Base-Building",
+   "Automation",
+   "Open World",
+   "Crafting",
+   "Multiplayer",
+   "Co-op",
+   "Building",
+   "Resource Management"
+  ],
+  "genres": [
+   "Adventure",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "release": "Sep 10, 2024",
+  "metacritic": 91,
+  "is_free": false
+ },
+ {
+  "appid": "767560",
+  "name": "War Robots",
+  "ccu": 1828,
+  "positive": 19019,
+  "negative": 12636,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Robots",
+   "Mechs",
+   "Free to Play",
+   "PvP",
+   "Multiplayer",
+   "Shooter",
+   "Third-Person Shooter",
+   "3D"
+  ],
+  "genres": [
+   "Action",
+   "Free To Play"
+  ],
+  "release": "Apr 4, 2018",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "532210",
+  "name": "Life is Strange 2",
+  "ccu": 253,
+  "positive": 36733,
+  "negative": 5166,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Choices Matter",
+   "Story Rich",
+   "Adventure",
+   "Singleplayer",
+   "Great Soundtrack",
+   "Atmospheric",
+   "Episodic",
+   "Sexual Content"
+  ],
+  "genres": [
+   "Adventure"
+  ],
+  "release": "Sep 26, 2018",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "219990",
+  "name": "Grim Dawn",
+  "ccu": 3011,
+  "positive": 88477,
+  "negative": 6299,
+  "price": "2499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Action RPG",
+   "Hack and Slash",
+   "Loot",
+   "Isometric",
+   "Dark Fantasy",
+   "RPG",
+   "Dungeon Crawler",
+   "Co-op"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "release": "Feb 25, 2016",
+  "metacritic": 83,
+  "is_free": false
+ },
+ {
+  "appid": "814380",
+  "name": "Sekiro: Shadows Die Twice - GOTY Edition",
+  "ccu": 5154,
+  "positive": 251770,
+  "negative": 13058,
+  "price": "5999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Souls-like",
+   "Difficult",
+   "Action",
+   "Singleplayer",
+   "Ninja",
+   "Stealth",
+   "Adventure",
+   "Third Person"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Mar 21, 2019",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "204360",
+  "name": "Castle Crashers",
+  "ccu": 702,
+  "positive": 106664,
+  "negative": 4096,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "2D",
+   "Online Co-Op",
+   "Co-op",
+   "Beat 'em up",
+   "Hack and Slash",
+   "Funny",
+   "Adventure",
+   "4 Player Local"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG"
+  ],
+  "release": "Sep 26, 2012",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "240",
+  "name": "Counter-Strike: Source",
+  "ccu": 3603,
+  "positive": 131671,
+  "negative": 4927,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Shooter",
+   "FPS",
+   "Action",
+   "Multiplayer",
+   "Team-Based",
+   "First-Person",
+   "Competitive",
+   "Tactical"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Nov 1, 2004",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "2050650",
+  "name": "Resident Evil 4",
+  "ccu": 13385,
+  "positive": 193375,
+  "negative": 5151,
+  "price": "999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Horror",
+   "Action",
+   "Survival Horror",
+   "Third-Person Shooter",
+   "Singleplayer",
+   "Zombies",
+   "Story Rich",
+   "Survival"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Mar 23, 2023",
+  "metacritic": 91,
+  "is_free": false
+ },
+ {
+  "appid": "1407200",
+  "name": "World of Tanks",
+  "ccu": 17106,
+  "positive": 82113,
+  "negative": 21383,
+  "price": "0",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Tanks",
+   "Vehicular Combat",
+   "PvP",
+   "Multiplayer",
+   "Tactical",
+   "Free to Play",
+   "Military",
+   "War"
+  ],
+  "genres": [
+   "Action",
+   "Massively Multiplayer",
+   "Simulation",
+   "Free To Play"
+  ],
+  "release": "Apr 28, 2021",
+  "metacritic": 80,
+  "is_free": true
+ },
+ {
+  "appid": "3240220",
+  "name": "Grand Theft Auto V Enhanced",
+  "ccu": 95696,
+  "positive": 209355,
+  "negative": 36806,
+  "price": "1499",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Open World",
+   "Sexual Content",
+   "Action",
+   "Multiplayer",
+   "Crime",
+   "Shooter",
+   "Third Person",
+   "Adventure"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Racing"
+  ],
+  "release": "Mar 4, 2025",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "221100",
+  "name": "DayZ",
+  "ccu": 45961,
+  "positive": 308157,
+  "negative": 84256,
+  "price": "4999",
+  "owners": "10,000,000 .. 20,000,000",
+  "tags": [
+   "Survival",
+   "Open World",
+   "Zombies",
+   "Online Co-Op",
+   "Multiplayer",
+   "Post-apocalyptic",
+   "Shooter",
+   "PvP"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer"
+  ],
+  "release": "Dec 13, 2018",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "289070",
+  "name": "Sid Meier’s Civilization VI",
+  "ccu": 31305,
+  "positive": 240487,
+  "negative": 38129,
+  "price": "5999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Strategy",
+   "Turn-Based Strategy",
+   "Multiplayer",
+   "Historical",
+   "Grand Strategy",
+   "Singleplayer",
+   "Turn-Based",
+   "4X"
+  ],
+  "genres": [
+   "Strategy"
+  ],
+  "release": "Oct 20, 2016",
+  "metacritic": 88,
+  "is_free": false
+ },
+ {
+  "appid": "218230",
+  "name": "PlanetSide 2",
+  "ccu": 430,
+  "positive": 60282,
+  "negative": 14771,
+  "price": "0",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Free to Play",
+   "FPS",
+   "Massively Multiplayer",
+   "Shooter",
+   "Action",
+   "Open World",
+   "Multiplayer",
+   "Team-Based"
+  ],
+  "genres": [
+   "Action",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "release": "Nov 20, 2012",
+  "metacritic": 84,
+  "is_free": true
+ },
+ {
+  "appid": "251570",
+  "name": "7 Days to Die",
+  "ccu": 24195,
+  "positive": 241475,
+  "negative": 35471,
+  "price": "2474",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Survival",
+   "Zombies",
+   "Multiplayer",
+   "Open World",
+   "Open World Survival Craft",
+   "Base-Building",
+   "Post-apocalyptic",
+   "Online Co-Op"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "release": "Jul 25, 2024",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "1426210",
+  "name": "It Takes Two",
+  "ccu": 28799,
+  "positive": 214822,
+  "negative": 9692,
+  "price": "3999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Co-op",
+   "Multiplayer",
+   "Split Screen",
+   "Local Co-Op",
+   "Online Co-Op",
+   "Puzzle",
+   "Adventure",
+   "Story Rich"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Mar 25, 2021",
+  "metacritic": 89,
+  "is_free": false
+ },
+ {
+  "appid": "224260",
+  "name": "No More Room in Hell",
+  "ccu": 914,
+  "positive": 69291,
+  "negative": 7809,
+  "price": "0",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Free to Play",
+   "Zombies",
+   "Multiplayer",
+   "Survival",
+   "Horror",
+   "Co-op",
+   "Online Co-Op",
+   "Action"
+  ],
+  "genres": [
+   "Action",
+   "Indie",
+   "Free To Play"
+  ],
+  "release": "Oct 31, 2013",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "255710",
+  "name": "Cities: Skylines",
+  "ccu": 7876,
+  "positive": 204804,
+  "negative": 16074,
+  "price": "2999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "City Builder",
+   "Simulation",
+   "Building",
+   "Management",
+   "Strategy",
+   "Sandbox",
+   "Singleplayer",
+   "Economy"
+  ],
+  "genres": [
+   "Simulation",
+   "Strategy"
+  ],
+  "release": "Mar 10, 2015",
+  "metacritic": 85,
+  "is_free": false
+ },
+ {
+  "appid": "264710",
+  "name": "Subnautica",
+  "ccu": 2464,
+  "positive": 335750,
+  "negative": 9814,
+  "price": "2999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Open World Survival Craft",
+   "Survival",
+   "Horror",
+   "Underwater",
+   "Open World",
+   "Exploration",
+   "Crafting",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Adventure",
+   "Indie"
+  ],
+  "release": "Jan 23, 2018",
+  "metacritic": 87,
+  "is_free": false
+ },
+ {
+  "appid": "1238810",
+  "name": "Battlefield V",
+  "ccu": 7208,
+  "positive": 168642,
+  "negative": 70527,
+  "price": "4999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "FPS",
+   "Multiplayer",
+   "World War II",
+   "Singleplayer",
+   "Shooter",
+   "War",
+   "Military",
+   "First-Person"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Oct 22, 2020",
+  "metacritic": null,
+  "is_free": false
+ },
+ {
+  "appid": "594650",
+  "name": "Hunt: Showdown 1896",
+  "ccu": 25609,
+  "positive": 162565,
+  "negative": 54516,
+  "price": "1199",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Multiplayer",
+   "FPS",
+   "PvP",
+   "Team-Based",
+   "Open World",
+   "Tactical",
+   "Extraction Shooter",
+   "Atmospheric"
+  ],
+  "genres": [
+   "Action"
+  ],
+  "release": "Aug 27, 2019",
+  "metacritic": 81,
+  "is_free": false
+ },
+ {
+  "appid": "489520",
+  "name": "Minion Masters",
+  "ccu": 251,
+  "positive": 58432,
+  "negative": 6937,
+  "price": "0",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "PvE",
+   "Trading Card Game",
+   "Stylized",
+   "Turn-Based Tactics",
+   "Free to Play",
+   "Multiplayer",
+   "Card Battler",
+   "PvP"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Strategy",
+   "Free To Play"
+  ],
+  "release": "May 24, 2019",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "632360",
+  "name": "Risk of Rain 2",
+  "ccu": 6552,
+  "positive": 229123,
+  "negative": 14840,
+  "price": "2499",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Third-Person Shooter",
+   "Action Roguelike",
+   "Multiplayer",
+   "Co-op",
+   "Rogue-like",
+   "Rogue-lite",
+   "Action",
+   "Looter Shooter"
+  ],
+  "genres": [
+   "Action",
+   "Indie"
+  ],
+  "release": "Aug 11, 2020",
+  "metacritic": 85,
+  "is_free": false
+ },
+ {
+  "appid": "203160",
+  "name": "Tomb Raider Game of the Year",
+  "ccu": 1262,
+  "positive": 169631,
+  "negative": 7178,
+  "price": "1999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Adventure",
+   "Action",
+   "Female Protagonist",
+   "Third Person",
+   "Singleplayer",
+   "Story Rich",
+   "Multiplayer",
+   "Third-Person Shooter"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Mar 4, 2013",
+  "metacritic": 86,
+  "is_free": false
+ },
+ {
+  "appid": "306130",
+  "name": "The Elder Scrolls Online",
+  "ccu": 8237,
+  "positive": 111055,
+  "negative": 24010,
+  "price": "1999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "RPG",
+   "MMORPG",
+   "Open World",
+   "Fantasy",
+   "Adventure",
+   "Multiplayer",
+   "Exploration",
+   "Singleplayer"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "release": "May 22, 2017",
+  "metacritic": 80,
+  "is_free": false
+ },
+ {
+  "appid": "211500",
+  "name": "RaceRoom Racing Experience",
+  "ccu": 1472,
+  "positive": 22165,
+  "negative": 6911,
+  "price": "0",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Free to Play",
+   "Racing",
+   "Automobile Sim",
+   "Simulation",
+   "Multiplayer",
+   "Realistic",
+   "Driving",
+   "Competitive"
+  ],
+  "genres": [
+   "Racing",
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "release": "Feb 12, 2013",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "700330",
+  "name": "SCP: Secret Laboratory",
+  "ccu": 5727,
+  "positive": 216179,
+  "negative": 21359,
+  "price": "0",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Free to Play",
+   "Multiplayer",
+   "Horror",
+   "Co-op",
+   "First-Person",
+   "Survival Horror",
+   "Shooter",
+   "Online Co-Op"
+  ],
+  "genres": [
+   "Action",
+   "Casual",
+   "Indie",
+   "RPG",
+   "Free To Play"
+  ],
+  "release": "Dec 29, 2017",
+  "metacritic": null,
+  "is_free": true
+ },
+ {
+  "appid": "275850",
+  "name": "No Man's Sky",
+  "ccu": 8631,
+  "positive": 274035,
+  "negative": 50906,
+  "price": "2399",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Open World",
+   "Space",
+   "Open World Survival Craft",
+   "Exploration",
+   "Sci-fi",
+   "Survival",
+   "Multiplayer",
+   "Procedural Generation"
+  ],
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "release": "Aug 12, 2016",
+  "metacritic": 61,
+  "is_free": false
+ },
+ {
+  "appid": "1551360",
+  "name": "Forza Horizon 5",
+  "ccu": 9282,
+  "positive": 237006,
+  "negative": 27937,
+  "price": "5999",
+  "owners": "5,000,000 .. 10,000,000",
+  "tags": [
+   "Racing",
+   "Open World",
+   "Driving",
+   "Multiplayer",
+   "Automobile Sim",
+   "Realistic",
+   "Simulation",
+   "Adventure"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "release": "Nov 8, 2021",
+  "metacritic": null,
+  "is_free": false
+ }
+]
